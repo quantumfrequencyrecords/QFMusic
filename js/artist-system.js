@@ -303,7 +303,7 @@ function renderArtistDirectory(state) {
   const copy = state.site?.pages?.artists || {};
   if (!artists.length) {
     return `${pageHero(copy.kicker || 'THE QFR ROSTER', copy.title || 'Signed Artists', copy.subtitle || 'Meet the artists creating the next wave of sound.')}
-      <section class="section"><div class="wrap">${emptyState(state.site?.emptyStates?.artists || 'Signed artists will appear here when their profiles are added in Label Studio.', true)}</div></section>`;
+      <section class="section qf-artist-directory"><div class="wrap">${emptyState(state.site?.emptyStates?.artists || 'Signed artists will appear here when their profiles are added in Label Studio.', true)}</div></section>`;
   }
   const selected = new URLSearchParams(location.hash.split('?')[1] || '').get('genre') || 'all';
   const groups = selected === 'all'
@@ -494,7 +494,7 @@ function renderMerchView(artist) {
 
 function renderArtistProfile(state, id, view = 'profile') {
   const artist = (state.records?.artists || []).find(item=>item.id===id);
-  if (!artist) return `${pageHero('ARTIST PROFILE','Artist Not Found','This artist profile may have moved or has not been added yet.')}<section class="section"><div class="wrap">${emptyState('No artist record is connected to this address.',true)}</div></section>`;
+  if (!artist) return `${pageHero('ARTIST PROFILE','Artist Not Found','This artist profile may have moved or has not been added yet.')}<section class="section qf-artist-not-found"><div class="wrap">${emptyState('No artist record is connected to this address.',true)}</div></section>`;
   if (!allowedViews.includes(view)) view = 'profile';
   const members = artistMembers(state,artist);
   const albums = artistAlbums(state,id);
@@ -594,17 +594,36 @@ function decorateArtistProfile() {
   });
 }
 
+// True while this module is writing to #app itself. The MutationObserver
+// below watches #app so it can re-apply the enhanced artist renderer if the
+// primary site module wins the async render race — but it must never react
+// to its own writes. Without this guard, a render whose markup lacks the
+// marker class the observer checks for (e.g. the empty-roster artists page)
+// re-triggers the observer forever and freezes the tab.
+let applyingArtistRender = false;
+
+function setAppHtml(html, decorate) {
+  if (!app) return;
+  applyingArtistRender = true;
+  observer?.disconnect();
+  try {
+    app.innerHTML = html;
+    decorate?.();
+  } finally {
+    applyingArtistRender = false;
+    if (observer) observer.observe(app, {childList:true, subtree:true});
+  }
+}
+
 async function refreshArtistRoute() {
   await Promise.resolve();
-  if (!app) return;
+  if (!app || !qfState) return;
   const parts=decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
   const page=parts[0]||'home';
   if (page==='artists') {
-    app.innerHTML=renderArtistDirectory(qfState);
-    decorateArtistDirectory();
+    setAppHtml(renderArtistDirectory(qfState), decorateArtistDirectory);
   } else if (page==='artist') {
-    app.innerHTML=renderArtistProfile(qfState,parts[1]||'',parts[2]||'profile');
-    decorateArtistProfile();
+    setAppHtml(renderArtistProfile(qfState,parts[1]||'',parts[2]||'profile'), decorateArtistProfile);
   } else if (page==='admin') {
     enhanceAdminForms();
   }
@@ -741,17 +760,18 @@ async function init() {
 
   if (app && !observer) {
     observer=new MutationObserver(()=>{
+      if (applyingArtistRender || !qfState) return;
       const parts=decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
       const page=parts[0]||'home';
       // The primary site module and this extension both load data asynchronously.
       // Re-apply the enhanced renderer if the primary renderer wins the race.
+      // setAppHtml disconnects this observer while writing, so our own
+      // render can never re-trigger this callback in a loop.
       if (page==='admin') enhanceAdminForms();
       else if (page==='artists' && !app.querySelector('.qf-artist-directory')) {
-        app.innerHTML=renderArtistDirectory(qfState);
-        decorateArtistDirectory();
-      } else if (page==='artist' && !app.querySelector('.qf-artist-tabs')) {
-        app.innerHTML=renderArtistProfile(qfState,parts[1]||'',parts[2]||'profile');
-        decorateArtistProfile();
+        setAppHtml(renderArtistDirectory(qfState), decorateArtistDirectory);
+      } else if (page==='artist' && !app.querySelector('.qf-artist-tabs, .qf-artist-not-found')) {
+        setAppHtml(renderArtistProfile(qfState,parts[1]||'',parts[2]||'profile'), decorateArtistProfile);
       }
     });
     observer.observe(app,{childList:true,subtree:true});
