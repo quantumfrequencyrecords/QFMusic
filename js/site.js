@@ -239,7 +239,6 @@ function renderHome() {
           ${featuredSong ? `<button class="btn" type="button" data-action="play-song" data-id="${esc(featuredSong.id)}">▶ Play Latest Single</button>` : ''}
         </div>
       </div>
-      ${waveSeparator()}
     </section>`;
 
   const latestSection = latest ? `
