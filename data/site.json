@@ -27,6 +27,11 @@
       "path": "/home"
     },
     {
+      "id": "news",
+      "label": "News",
+      "path": "/news"
+    },
+    {
       "id": "artists",
       "label": "Artists",
       "path": "/artists"
@@ -42,9 +47,9 @@
       "path": "/videos"
     },
     {
-      "id": "news",
-      "label": "News",
-      "path": "/news"
+      "id": "gallery",
+      "label": "Gallery",
+      "path": "/gallery"
     },
     {
       "id": "about",
@@ -52,35 +57,32 @@
       "path": "/about"
     },
     {
-      "id": "gallery",
-      "label": "Gallery",
-      "path": "/gallery"
-    },
-    {
       "id": "contact",
-      "label": "Contact",
+      "label": "Contact Us",
       "path": "/contact"
     }
   ],
   "home": {
-    "eyebrow": "QUANTUM FREQUENCY RECORDS",
-    "headline": "A New Wave Of Sound.",
-    "subheadline": "A home for artists, sounds and stories that refuse to exist inside the expected.",
+    "eyebrow": "A NEW WAVE OF SOUND",
+    "headline": "A New Frequency Of Creation.",
+    "subheadline": "This is where artistry becomes legacy. Quantum Frequency Records is home to signed artists, original releases and stories that refuse to exist inside the expected.",
     "missionTitle": "Built Around The Artist.",
     "missionText": "Independent in spirit. Artist-first by design. A platform for music that does not need permission to be different.",
     "featuredArtistsTitle": "The Artists",
     "featuredArtistsText": "Different voices. Different worlds. One shared frequency.",
-    "newTitle": "New At QFR",
-    "newSubtitle": "The latest signals from across the label.",
+    "newTitle": "Latest At QFR",
+    "newSubtitle": "The newest signed artist, single, album and label news.",
     "trendingTitle": "Hottest & Trending",
-    "trendingSubtitle": "A closer look at what is moving through the frequency.",
+    "trendingSubtitle": "The most streamed artist and song, and the most viewed video, of the last month.",
     "newsTitle": "Latest News",
     "newsSubtitle": "Updates, stories and announcements from QFR.",
     "valuesTitle": "9 Values. One Label.",
     "valuesSubtitle": "The principles behind every partnership, every release and every decision.",
     "ctaTitle": "Have Something Worth Sharing?",
     "ctaText": "Tell us what you are creating, what you are hearing or how we can work together.",
-    "ctaLabel": "Get In Touch"
+    "ctaLabel": "Get In Touch",
+    "heroImage": "assets/images/home-hero-studio.svg",
+    "featuredArtistId": ""
   },
   "emptyStates": {
     "artists": "The next frequency starts here. Artist profiles will appear as the roster grows.",
@@ -112,7 +114,11 @@
     "privacyTitle": "Privacy Policy",
     "privacyText": "This starter site does not include account registration, payment processing or a private customer database. Configure and publish a complete privacy policy before collecting personal information.",
     "termsTitle": "Terms Of Use",
-    "termsText": "Use of this website and its content should be governed by a published terms-of-use policy. Replace this starter text with reviewed legal language before launch."
+    "termsText": "Use of this website and its content should be governed by a published terms-of-use policy. Replace this starter text with reviewed legal language before launch.",
+    "cookieTitle": "Cookie Policy",
+    "cookieText": "This website uses only the storage needed for it to work, such as remembering Label Studio drafts in your own browser. Configure and publish a complete cookie policy before adding analytics or advertising trackers.",
+    "returnTitle": "Return Policy",
+    "returnText": "Store purchases will be covered by the return policy of the checkout provider shown at the time of purchase. Publish the full QFR return policy here before the store opens."
   },
   "pages": {
     "artists": {
@@ -147,5 +153,56 @@
       "sideTitle": "Let’s Connect.",
       "sideText": "For general questions, artist submissions, licensing, collaborations, feedback or press inquiries, send a note."
     }
+  },
+  "newsletter": {
+    "kicker": "STAY CONNECTED",
+    "title": "Join The Frequency",
+    "text": "Get the latest music, news and exclusive updates delivered to your inbox — new signings, first listens and early access to releases and merchandise.",
+    "buttonLabel": "Subscribe",
+    "genres": [
+      "Country",
+      "Rock",
+      "Pop",
+      "Hip-Hop",
+      "Electronic",
+      "Alternative",
+      "Metal",
+      "Instrumental"
+    ],
+    "formEndpoint": ""
+  },
+  "streaming": {
+    "title": "Listen Everywhere",
+    "text": "Quantum Frequency Records releases stream on every major platform.",
+    "platforms": [
+      {
+        "name": "Spotify",
+        "url": ""
+      },
+      {
+        "name": "Apple Music",
+        "url": ""
+      },
+      {
+        "name": "YouTube Music",
+        "url": ""
+      },
+      {
+        "name": "Amazon Music",
+        "url": ""
+      },
+      {
+        "name": "Tidal",
+        "url": ""
+      },
+      {
+        "name": "Deezer",
+        "url": ""
+      },
+      {
+        "name": "Bandcamp",
+        "url": ""
+      }
+    ]
   }
 }

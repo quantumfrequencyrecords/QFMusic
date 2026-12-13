@@ -1,8 +1,8 @@
 {
   "labelName": "Quantum Frequency Records",
   "tagline": "Unleash Music’s Raw Vibrational Energy.",
-  "description": "Independent music. Artist-first partnerships. No house sound.",
-  "email": "",
+  "description": "Pushing the boundaries of sound. Elevating artistry. Creating legacy.",
+  "email": "info@quantumfrequencyrecords.com",
   "location": "Independent · Worldwide",
   "copyright": "© 2026 Quantum Frequency Records. All rights reserved.",
   "socials": {
@@ -10,22 +10,26 @@
     "facebook": "",
     "youtube": "https://youtube.com/@quantumfrequencyrecords",
     "tiktok": "https://tiktok.com/@quantumfrequencyrecords",
-    "spotify": "https://open.spotify.com",
+    "spotify": "",
     "appleMusic": "",
     "x": "https://x.com/QFRecords"
   },
   "bottomLinks": [
     {
-      "label": "Privacy",
+      "label": "Privacy Policy",
       "path": "/privacy"
     },
     {
-      "label": "Terms",
+      "label": "Terms Of Use",
       "path": "/terms"
     },
     {
-      "label": "Contact",
-      "path": "/contact"
+      "label": "Cookie Policy",
+      "path": "/cookies"
+    },
+    {
+      "label": "Return Policy",
+      "path": "/returns"
     }
   ]
 }
