@@ -1,11 +1,74 @@
 [
-  {"number":1,"id":"independent","title":"Independent","description":"Protect the freedom to create, decide and grow without forcing every artist or release into the same commercial mold."},
-  {"number":2,"id":"artist-driven","title":"Artist Driven","description":"The artist and the music come first. Decisions should support the people creating the work, not simply serve a release calendar or a spreadsheet."},
-  {"number":3,"id":"beyond-genre","title":"Beyond Genre","description":"Great music does not respect artificial boundaries. Different sounds, influences and creative identities belong in the same label universe."},
-  {"number":4,"id":"creative-freedom","title":"Creative Freedom","description":"Artists should have room to experiment, evolve and make the work they believe in without being pushed toward a predetermined house sound."},
-  {"number":5,"id":"partnership","title":"Partnership","description":"A label relationship should be collaborative, transparent and mutually beneficial. QFR succeeds when its artists have the support to succeed."},
-  {"number":6,"id":"ownership","title":"Ownership","description":"Artists should retain meaningful ownership and control of their creative work, with clear agreements and a fair path toward long-term catalog equity."},
-  {"number":7,"id":"quality-first","title":"Quality First","description":"A release should be finished with care. The goal is lasting work, not rushing music out simply to satisfy a deadline."},
-  {"number":8,"id":"evolution","title":"Evolution","description":"Stay curious. Use new tools and ideas thoughtfully. Keep improving the sound, the process and the experience without losing the human intent."},
-  {"number":9,"id":"rising-tide","title":"Rising Tide","description":"Build an environment where artists can lift one another up. Shared learning, collaboration and opportunity make the entire roster stronger."}
+  {
+    "number": 1,
+    "id": "independent",
+    "title": "Independent",
+    "description": "Protect the freedom to create, decide and grow without forcing every artist or release into the same commercial mold.",
+    "word": "Independent",
+    "detail": "Quantum Frequency Records answers to the music, not to a corporate template. Independence means every signing, release and partnership is judged on whether it serves the artist and the work — not whether it fits a predetermined commercial mold. It is the freedom to build a catalog with a point of view."
+  },
+  {
+    "number": 2,
+    "id": "artist-driven",
+    "title": "Artist Driven",
+    "description": "The artist and the music come first. Decisions should support the people creating the work, not simply serve a release calendar or a spreadsheet.",
+    "word": "Artist-First",
+    "detail": "At QFR the artist is not a product line. Release schedules, marketing and creative decisions start with the people making the music and what they need to do their best work. When the artist grows, the label grows — in that order."
+  },
+  {
+    "number": 3,
+    "id": "beyond-genre",
+    "title": "Beyond Genre",
+    "description": "Great music does not respect artificial boundaries. Different sounds, influences and creative identities belong in the same label universe.",
+    "word": "Beyond-Genre",
+    "detail": "A country band, an electronic producer and a rock act can share one roster at Quantum Frequency Records, because the label is organized around a frequency, not a format. Genre is a starting point for discovery here, never a fence."
+  },
+  {
+    "number": 4,
+    "id": "creative-freedom",
+    "title": "Creative Freedom",
+    "description": "Artists should have room to experiment, evolve and make the work they believe in without being pushed toward a predetermined house sound.",
+    "word": "Freedom",
+    "detail": "Artists signed to QFR are trusted with their sound. Experimentation, reinvention and the occasional left turn are part of the deal — the label would rather release the record the artist believes in than a safer copy of the last one."
+  },
+  {
+    "number": 5,
+    "id": "partnership",
+    "title": "Partnership",
+    "description": "A label relationship should be collaborative, transparent and mutually beneficial. QFR succeeds when its artists have the support to succeed.",
+    "word": "Partnership",
+    "detail": "QFR treats every deal as a partnership: clear terms, honest communication and shared upside. The label brings infrastructure, audience and momentum; the artist brings the work. Both sides should be able to explain exactly how the other benefits."
+  },
+  {
+    "number": 6,
+    "id": "ownership",
+    "title": "Ownership",
+    "description": "Artists should retain meaningful ownership and control of their creative work, with clear agreements and a fair path toward long-term catalog equity.",
+    "word": "Ownership",
+    "detail": "Creative work is an artist’s legacy, and ownership is how that legacy stays theirs. Quantum Frequency Records builds agreements around meaningful artist ownership and a fair path to long-term catalog equity, so success compounds for the creator."
+  },
+  {
+    "number": 7,
+    "id": "quality-first",
+    "title": "Quality First",
+    "description": "A release should be finished with care. The goal is lasting work, not rushing music out simply to satisfy a deadline.",
+    "word": "Quality",
+    "detail": "Nothing leaves QFR half-finished. Songs are written, produced, mixed and presented with care, because a release carries the artist’s name and the label’s reputation every time it is played. Lasting work beats fast work."
+  },
+  {
+    "number": 8,
+    "id": "evolution",
+    "title": "Evolution",
+    "description": "Stay curious. Use new tools and ideas thoughtfully. Keep improving the sound, the process and the experience without losing the human intent.",
+    "word": "Evolution",
+    "detail": "Music technology, distribution and audience habits never stand still, and neither does Quantum Frequency Records. The label adopts new tools thoughtfully — always in service of the human intent behind the song, never as a substitute for it."
+  },
+  {
+    "number": 9,
+    "id": "rising-tide",
+    "title": "Rising Tide",
+    "description": "Build an environment where artists can lift one another up. Shared learning, collaboration and opportunity make the entire roster stronger.",
+    "word": "Rising-Tide",
+    "detail": "A roster is stronger than any single signing. QFR artists share stages, studios, audiences and knowledge, so one artist’s breakthrough becomes momentum for everyone on the label. The tide lifts every boat flying the QFR flag."
+  }
 ]

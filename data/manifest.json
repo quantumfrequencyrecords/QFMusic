@@ -4,7 +4,16 @@
   "albums": [],
   "songs": [],
   "videos": [],
-  "news": [],
+  "news": [
+    {
+      "id": "qfr-goes-live",
+      "file": "data/news/qfr-goes-live.json"
+    },
+    {
+      "id": "a-note-from-the-president",
+      "file": "data/news/a-note-from-the-president.json"
+    }
+  ],
   "gallery": [],
   "shows": []
 }
