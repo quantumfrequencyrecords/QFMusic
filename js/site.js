@@ -1,6 +1,6 @@
-import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261222b';
-import {initPlayer, playSong, playVideo} from './player.js?v=20261222b';
-import {renderAdmin, handleAdminSubmit, handleAdminAction} from './admin.js?v=20261222b';
+import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261222c';
+import {initPlayer, playSong, playVideo} from './player.js?v=20261222c';
+import {renderAdmin, handleAdminSubmit, handleAdminAction} from './admin.js?v=20261222c';
 
 let state;
 let trendPeriod = 'weekly';
@@ -372,7 +372,9 @@ function albumCard(album) {
 }
 function songRow(song) {
   const artist=artistFor(song.artistId);
-  return `<div class="admin-record"><div><strong>${esc(song.title)}</strong><br><span>${esc(artist?.name||'')} · ${esc(song.genre||'')} · ${esc(formatDate(song.releaseDate))}</span></div><button class="btn small" type="button" data-action="play-song" data-id="${esc(song.id)}">▶ Play</button><a class="text-link" href="${routeFor('songs',song.id)}">Details ↗</a></div>`;
+  const art=recordImage(song)||recordImage(artist);
+  const dur=song.durationSec?`${Math.floor(song.durationSec/60)}:${String(song.durationSec%60).padStart(2,'0')}`:'';
+  return `<div class="admin-record song-row" data-artist="${esc(song.artistId||'')}">${art?`<img class="song-row-art" src="${esc(asset(art))}" alt="">`:''}<div class="song-row-meta"><strong>${esc(song.title)}</strong><br><span class="song-row-artist">${esc(artist?.name||'Quantum Frequency Records')}</span><span> · ${esc(song.genre||'')}${song.releaseDate?` · ${esc(formatDate(song.releaseDate))}`:''}${dur?` · ${dur}`:''}</span></div><button class="btn small primary" type="button" data-action="play-song" data-id="${esc(song.id)}">▶ Play</button><a class="text-link" href="${routeFor('songs',song.id)}">Details ↗</a></div>`;
 }
 function videoCard(video) {
   const artist=artistFor(video.artistId);
@@ -383,31 +385,21 @@ function videoCard(video) {
 function renderMusic() {
   const copy=pageCopy('music','Music','');
   const albums=state.records.albums||[];
-  const songs=state.records.songs||[];
+  const songs=[...(state.records.songs||[])].sort((a,b)=>(b.releaseDate||'').localeCompare(a.releaseDate||''));
   const artists=state.records.artists||[];
-  const artistFilter=`<option value="">All artists</option>${artists.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')}`;
-  const albumCards=albums.map(albumCard).join('');
-  const songRows=songs.map(songRow).join('');
-  return `${pageHero(copy.kicker||'THE CATALOG',copy.title,copy.subtitle)}<section class="section"><div class="wrap"><div class="filter-bar"><input id="musicSearch" type="search" placeholder="Search songs, albums or genres..." aria-label="Search music"><select id="musicArtistFilter" aria-label="Filter by artist">${artistFilter}</select></div><div class="section-heading"><div><span class="kicker">ALBUMS & EPS</span><h2>Albums</h2></div></div><div class="card-grid" id="albumGrid">${albumCards||emptyState(state.site.emptyStates?.music||'',true)}</div><div class="section-heading" style="margin-top:3rem"><div><span class="kicker">SINGLES & TRACKS</span><h2>All Songs</h2></div></div><div class="admin-record-list" id="songList">${songRows||emptyState(state.site.emptyStates?.music||'',true)}</div></div></section>`;
+  const tabs=`<div class="music-tabs" role="tablist" aria-label="Filter music by artist">
+    <button type="button" class="music-tab active" data-music-tab="">All QFR</button>
+    ${artists.map(a=>`<button type="button" class="music-tab" data-music-tab="${esc(a.id)}">${esc(a.name)}</button>`).join('')}
+  </div>`;
+  return `${pageHero(copy.kicker||'THE CATALOG',copy.title,copy.subtitle)}<section class="section"><div class="wrap">
+    ${tabs}
+    <div class="filter-bar"><input id="musicSearch" type="search" placeholder="Search songs, albums or genres..." aria-label="Search music"></div>
+    <div class="section-heading"><div><span class="kicker">ALBUMS & EPS</span><h2>Albums</h2></div></div>
+    <div class="card-grid" id="albumGrid">${albums.map(albumCard).join('')||emptyState(state.site.emptyStates?.music||'',true)}</div>
+    <div class="section-heading" style="margin-top:3rem"><div><span class="kicker">SINGLES & TRACKS</span><h2 id="songListTitle">All Songs</h2></div></div>
+    <div class="admin-record-list" id="songList">${songs.map(songRow).join('')||emptyState(state.site.emptyStates?.music||'',true)}</div>
+  </div></section>`;
 }
-
-function renderAlbumDetail(id) {
-  const album=getRecord(state,'albums',id);
-  if(!album) return `${pageHero('ALBUM','Album Not Found','This release may not be available yet.')}<section class="section"><div class="wrap">${emptyState('No album record is connected to this address.',true)}</div></section>`;
-  const artist=artistFor(album.artistId);
-  const tracks=(album.trackIds||[]).map(trackId=>getRecord(state,'songs',trackId)).filter(Boolean);
-  const art=recordImage(album)||recordImage(artist);
-  return `${pageHero(album.releaseType||'ALBUM',album.title,artist?.name||'') }<section class="section"><div class="wrap detail-layout"><div>${art?`<img class="detail-art" src="${esc(asset(art))}" alt="${esc(album.title)}">`:'<div class="detail-art"></div>'}</div><div><span class="kicker">${esc(formatDate(album.releaseDate))}</span><h2 class="page-title" style="font-size:3rem">${esc(album.title)}</h2><p class="muted">${esc(artist?.name||'')}</p><p class="detail-copy">${esc(album.description||'')}</p><div class="metadata-grid"><div class="metadata-cell"><span>Genre</span><strong>${esc(album.genre||'—')}</strong></div><div class="metadata-cell"><span>Tracks</span><strong>${tracks.length||album.trackIds?.length||0}</strong></div></div>${releaseLinks(album)?`<div class="release-links" style="margin-top:1.2rem">${releaseLinks(album)}</div>`:''}</div></div></section><section class="section"><div class="wrap"><h2 class="page-title" style="font-size:2.8rem">Track Listing</h2><div class="admin-record-list">${tracks.map(songRow).join('')||emptyState('Stream the full album on the Quantum Frequency Records YouTube channel using the link above.',false)}</div></div></section>`;
-}
-
-function renderSongDetail(id) {
-  const song=getRecord(state,'songs',id);
-  if(!song) return `${pageHero('SONG','Song Not Found','This track may not be available yet.')}<section class="section"><div class="wrap">${emptyState('No song record is connected to this address.',true)}</div></section>`;
-  const artist=artistFor(song.artistId);
-  const art=recordImage(song)||recordImage(artist);
-  return `${pageHero(song.releaseType==='single'?'SINGLE':'TRACK',song.title,artist?.name||'') }<section class="section"><div class="wrap detail-layout"><div>${art?`<img class="detail-art" src="${esc(asset(art))}" alt="${esc(song.title)}">`:'<div class="detail-art"></div>'}<button class="btn primary" style="margin-top:1rem;width:100%" data-action="play-song" data-id="${esc(song.id)}" type="button">▶ Play Track</button></div><div><span class="kicker">${esc(formatDate(song.releaseDate))}</span><h2 class="page-title" style="font-size:3rem">${esc(song.title)}</h2><p class="muted">${esc(artist?.name||'')} · ${esc(song.genre||'')}</p><p class="detail-copy">${esc(song.description||'')}</p><div class="metadata-grid"><div class="metadata-cell"><span>Release type</span><strong>${esc(song.releaseType||'Track')}</strong></div><div class="metadata-cell"><span>Duration</span><strong>${song.durationSec?`${Math.floor(song.durationSec/60)}:${String(song.durationSec%60).padStart(2,'0')}`:'—'}</strong></div><div class="metadata-cell"><span>Artist</span><strong>${esc(artist?.name||'—')}</strong></div><div class="metadata-cell"><span>Released</span><strong>${esc(formatDate(song.releaseDate)||'—')}</strong></div></div></div></div></section>${song.lyrics?`<section class="section"><div class="wrap"><div class="section-heading"><div><span class="kicker">THE WORDS</span><h2>Lyrics</h2><p class="muted">${esc(song.title)} — ${esc(artist?.name||'')}</p></div></div><div class="lyrics">${esc(song.lyrics)}</div></div></section>`:''}`;
-}
-
 function renderVideos() {
   const copy=pageCopy('videos','Videos','');
   const videos=state.records.videos||[];
@@ -568,14 +560,20 @@ function attachPageFilters() {
     document.querySelectorAll('#artistGrid [data-search]').forEach(card=>{card.hidden=!card.dataset.search.includes(value);});
   });
   const musicSearch=document.getElementById('musicSearch');
-  const musicArtist=document.getElementById('musicArtistFilter');
+  let musicArtistId='';
   const filterMusic=()=>{
-    const q=(musicSearch?.value||'').toLowerCase(); const artist=musicArtist?.value||'';
-    document.querySelectorAll('#albumGrid .content-card').forEach(card=>{card.hidden=(!!q&&!card.textContent.toLowerCase().includes(q))||(!!artist&&card.dataset.artist!==artist);});
-    document.querySelectorAll('#songList .admin-record').forEach(row=>{const id=row.querySelector('[data-id]')?.dataset.id;const song=getRecord(state,'songs',id);row.hidden=(!!q&&!row.textContent.toLowerCase().includes(q))||(!!artist&&song?.artistId!==artist);});
+    const q=(musicSearch?.value||'').toLowerCase();
+    document.querySelectorAll('#albumGrid .content-card').forEach(card=>{card.hidden=(!!q&&!card.textContent.toLowerCase().includes(q))||(!!musicArtistId&&card.dataset.artist!==musicArtistId);});
+    document.querySelectorAll('#songList .song-row').forEach(row=>{row.hidden=(!!q&&!row.textContent.toLowerCase().includes(q))||(!!musicArtistId&&row.dataset.artist!==musicArtistId);});
   };
   musicSearch?.addEventListener('input',filterMusic);
-  musicArtist?.addEventListener('change',filterMusic);
+  document.querySelectorAll('[data-music-tab]').forEach(tab=>tab.addEventListener('click',()=>{
+    musicArtistId=tab.dataset.musicTab||'';
+    document.querySelectorAll('[data-music-tab]').forEach(t=>t.classList.toggle('active',t===tab));
+    const title=document.getElementById('songListTitle');
+    if (title) title.textContent=musicArtistId?`${tab.textContent} Songs`:'All Songs';
+    filterMusic();
+  }));
   const newsSearch=document.getElementById('newsSearch'); const newsCategory=document.getElementById('newsCategory');
   const filterNews=()=>{
     const q=(newsSearch?.value||'').toLowerCase();const category=newsCategory?.value||'';

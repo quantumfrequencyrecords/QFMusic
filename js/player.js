@@ -54,7 +54,7 @@ export function initPlayer(el) {
       <input type="range" id="qfrVol" min="0" max="100" value="90" aria-label="Volume">
     </div>
     <div class="qfr-player-tools">
-      <button type="button" id="qfrVideoBtn" title="Show or hide video" aria-label="Show or hide video">▣</button>
+      <button type="button" id="qfrVideoBtn" title="Expand to see the video" aria-label="Show or hide video">▣</button>
       <button type="button" id="qfrPinBtn" title="Unpin player" aria-label="Pin or unpin player">📌</button>
       <button type="button" id="qfrMinBtn" title="Minimize player" aria-label="Minimize player">—</button>
       <button type="button" id="qfrCloseBtn" title="Close player" aria-label="Close player">×</button>
@@ -140,7 +140,7 @@ function showBar(title, artistName, cover) {
 function startYoutube(videoId) {
   mode = 'youtube';
   audioEl.pause();
-  ytWrap.hidden = false;
+  ytWrap.hidden = true; // audio-first: video only when listener expands it
   if (!ytReady || !window.YT?.Player) { ytPending = videoId; loadYtApi(); return; }
   if (ytPlayer?.loadVideoById) { ytPlayer.loadVideoById(videoId); return; }
   ytPlayer = new window.YT.Player('qfrYtMount', {

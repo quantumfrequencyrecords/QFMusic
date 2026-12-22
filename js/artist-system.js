@@ -1,8 +1,8 @@
 import {
   loadData, saveDraft, slugify, esc, asset, formatDate,
   safeExternalUrl, recordImage, pageHero, emptyState, showToast
-} from './core.js?v=20261222b';
-import { handleAdminSubmit } from './admin.js?v=20261222b';
+} from './core.js?v=20261222c';
+import { handleAdminSubmit } from './admin.js?v=20261222c';
 
 const app = document.getElementById('app');
 const allowedViews = ['profile','news','music','videos','shows','members','gallery','merch'];
