@@ -1,5 +1,5 @@
-import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261222e';
-import {initPlayer, playSong, playVideo} from './player.js?v=20261222e';
+import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261222f';
+import {initPlayer, playSong, playVideo} from './player.js?v=20261222f';
 
 let state;
 let trendPeriod = 'weekly';
@@ -206,7 +206,7 @@ function renderHome() {
   const songs = state.records.songs || [];
   const albums = state.records.albums || [];
   const videos = (state.records.videos || []).slice().sort((a,b)=>(b.releaseDate||'').localeCompare(a.releaseDate||''));
-  const news = (state.records.news || []).slice().sort((a,b)=>(b.publishDate||'').localeCompare(a.publishDate||'')).slice(0,4);
+  const news = (state.records.news || []).slice().sort((a,b)=>(b.publishDate||'').localeCompare(a.publishDate||''));
   const featured = artistFor(home.featuredArtistId) || artists[0] || null;
   const featuredSong = featured ? songs.filter(x=>x.artistId===featured.id).sort((a,b)=>(b.releaseDate||'').localeCompare(a.releaseDate||''))[0] : null;
   const heroImage = home.heroImage || featured?.banner?.src || recordImage(featured) || '';
@@ -239,6 +239,15 @@ function renderHome() {
         </div>
       </div>
     </section>`;
+
+
+  const marqueeLogos = [
+    {name:'Quantum Frequency Records', logo:'assets/qfr-mark.svg', href:'#/home'},
+    ...artists.map(a=>({name:a.name, logo:a.logo?.src||'', href:routeFor('artists',a.id)}))
+  ].filter(x=>x.logo);
+  const marqueeTrack = [...marqueeLogos,...marqueeLogos,...marqueeLogos,...marqueeLogos]
+    .map(x=>`<a class="logo-marquee-item" href="${x.href}" aria-label="${esc(x.name)}"><img src="${esc(asset(x.logo))}" alt="${esc(x.name)} logo"></a>`).join('');
+  const logoMarquee = `<div class="logo-marquee" aria-label="Quantum Frequency Records artists"><div class="logo-marquee-track">${marqueeTrack}</div></div>`;
 
   const latestSection = latest ? `
     <section class="section"><div class="wrap">
@@ -287,7 +296,7 @@ function renderHome() {
   const rosterSection = artists.length ? `
     <section class="section"><div class="wrap">
       <div class="section-heading"><div><span class="kicker">THE ROSTER</span><h2>${esc(home.featuredArtistsTitle || 'The Artists')}</h2><p>${esc(home.featuredArtistsText || '')}</p></div><a class="text-link" href="#/artists">View all artists ↗</a></div>
-      <div class="card-grid">${artists.slice(0,6).map(artist=>`<article class="content-card"><a href="${routeFor('artists',artist.id)}"><div class="card-art">${imageTag(artist.banner?.src || recordImage(artist),artist.name)}</div><div class="card-body"><p class="card-kicker">${esc((artist.genres||[]).join(' · ') || 'QFR ARTIST')}</p><h3 class="card-title">${esc(artist.name)}</h3><p class="card-subtitle">${esc([artist.hometown, artist.signedDate ? `Signed ${formatDate(artist.signedDate)}` : ''].filter(Boolean).join(' · '))}</p><span class="card-action">Artist profile ↗</span></div></a></article>`).join('')}</div>
+      <div class="home-artist-banners">${artists.map(artist=>`<a class="home-artist-banner" href="${routeFor('artists',artist.id)}" aria-label="${esc(artist.name)}"><span class="home-artist-banner-art">${imageTag(artist.banner?.src || recordImage(artist),artist.name)}</span><span class="home-artist-genres">${esc((artist.genres||[]).join(' · ') || 'QFR ARTIST')}</span></a>`).join('')}</div>
     </div></section>` : '';
 
   const newsSection = news.length ? `
@@ -299,11 +308,19 @@ function renderHome() {
       </div>
     </div></section>` : '';
 
-  const watchSection = videos.length ? `
+  const newestArtist = artists.slice().sort((a,b)=>(b.signedDate||'').localeCompare(a.signedDate||''))[0];
+  const newestSong = songs.slice().sort((a,b)=>(b.releaseDate||'').localeCompare(a.releaseDate||''))[0];
+  const newestVideo = videos[0];
+  const newestCard = (kicker,title,sub,image,href,action,date)=>`<article class="content-card"><a href="${href}"><div class="card-art">${imageTag(image,title)}</div><div class="card-body"><p class="card-kicker">${esc(kicker)}${date?` · ${esc(formatDate(date))}`:''}</p><h3 class="card-title">${esc(title)}</h3><p class="card-subtitle">${esc(sub)}</p><span class="card-action">${esc(action)} ↗</span></div></a></article>`;
+  const watchSection = `
     <section class="section"><div class="wrap">
-      <div class="section-heading"><div><span class="kicker">EXPERIENCE THE MUSIC</span><h2>Video Spotlight</h2><p>Music videos, visualizers, live performances and behind-the-scenes footage.</p></div><a class="text-link" href="#/videos">All videos ↗</a></div>
-      <div class="card-grid">${videos.slice(0,3).map(videoCard).join('')}</div>
-    </div></section>` : '';
+      <div class="section-heading"><div><span class="kicker">FRESH OFF THE FREQUENCY</span><h2>Newest At QFR</h2></div></div>
+      <div class="card-grid newest-grid">
+        ${newestArtist?newestCard('NEWEST SIGNED ARTIST',newestArtist.name,(newestArtist.genres||[]).join(' · '),newestArtist.logo?.src||newestArtist.banner?.src,routeFor('artists',newestArtist.id),'Meet the artist',newestArtist.signedDate):''}
+        ${newestSong?newestCard('NEWEST SONG RELEASE',newestSong.title,artistFor(newestSong.artistId)?.name||'',recordImage(newestSong),routeFor('songs',newestSong.id),'Listen now',newestSong.releaseDate):''}
+        ${newestVideo?newestCard('NEWEST VIDEO PUBLISHED',newestVideo.title,artistFor(newestVideo.artistId)?.name||'',recordImage(newestVideo),routeFor('videos',newestVideo.id),'Watch now',newestVideo.releaseDate):''}
+      </div>
+    </div></section>`;
 
   const aboutSection = `
     <section class="section values-section"><div class="wrap">
@@ -320,12 +337,7 @@ function renderHome() {
   // Announcements: label news merged with signings and releases, newest
   // first, latest five, horizontal scroll. New signings/releases appear
   // here automatically once their records are added.
-  const announcementItems = [
-    ...news.map(item=>({date:item.publishDate||'',kicker:(item.category||'NEWS').toUpperCase(),title:item.title,excerpt:item.excerpt||'',image:recordImage(item),href:routeFor('news',item.id),action:'Read announcement'})),
-    ...artists.filter(a=>a.signedDate).map(a=>({date:a.signedDate,kicker:'NEW SIGNING',title:`${a.name} Signs To Quantum Frequency Records`,excerpt:[(a.genres||[]).join(' · '),a.hometown].filter(Boolean).join(' · ') + (a.description?` — ${a.description}`:''),image:a.logo?.src||a.banner?.src||recordImage(a),href:routeFor('artists',a.id),action:'Meet the artist'})),
-    ...songs.filter(x=>x.releaseDate).map(x=>({date:x.releaseDate,kicker:x.releaseType==='single'?'NEW SINGLE':'NEW RELEASE',title:x.title,excerpt:[artistFor(x.artistId)?.name,x.genre].filter(Boolean).join(' · '),image:recordImage(x)||recordImage(artistFor(x.artistId)),href:routeFor('songs',x.id),action:'Listen now'})),
-    ...albums.filter(x=>x.releaseDate).map(x=>({date:x.releaseDate,kicker:'NEW ALBUM',title:x.title,excerpt:[artistFor(x.artistId)?.name,x.genre].filter(Boolean).join(' · '),image:recordImage(x)||recordImage(artistFor(x.artistId)),href:routeFor('albums',x.id),action:'Explore the album'}))
-  ].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,5);
+  const announcementItems = news.slice(0,8).map(item=>({date:item.publishDate||'',kicker:(item.category||'NEWS').toUpperCase(),title:item.title,excerpt:item.excerpt||'',image:recordImage(item),href:routeFor('news',item.id),action:'Read announcement'}));
   const announcementsSection = announcementItems.length ? `
     <section class="section announcements-section"><div class="wrap">
       <div class="section-heading"><div><span class="kicker">FROM THE LABEL</span><h2>Latest News &amp; Announcements</h2><p>Signings, releases and label announcements — newest first.</p></div><a class="text-link" href="#/news">All news ↗</a></div>
@@ -341,7 +353,7 @@ function renderHome() {
     </div></section>
     ${platforms ? `<section class="section compact streaming-row"><div class="wrap"><span class="kicker">${esc(streaming.title || 'Listen Everywhere')}</span><p class="muted">${esc(streaming.text || '')}</p><div class="platform-row">${platforms}</div></div></section>` : ''}`;
 
-  return [hero, latestSection, featuredSection, releasesSection, trendingSection, rosterSection, watchSection, aboutSection, announcementsSection, storeSection].filter(Boolean).join(waveSeparator());
+  return [logoMarquee, hero, featuredSection, releasesSection, trendingSection, rosterSection, watchSection, storeSection, announcementsSection].filter(Boolean).join(waveSeparator());
 }
 
 function renderArtists() {
@@ -420,14 +432,24 @@ function renderNewsDetail(id) {
 
 function renderAbout() {
   const copy=state.site.aboutPage||{};
-  const values=(state.values||[]).map(value=>`<article class="value-card"><span class="value-number">${String(value.number).padStart(2,'0')}</span><h3>${esc(value.title)}</h3><p>${esc(value.description)}</p></article>`).join('');
-  return `${pageHero('OUR STORY',copy.title||'About Quantum Frequency Records',copy.subtitle||'')}<section class="section"><div class="wrap"><div class="detail-copy" style="max-width:850px;font-size:1.1rem">${esc(copy.intro||'')}</div><div class="admin-grid" style="margin-top:2rem"><article class="prose-panel"><span class="kicker">01 / PURPOSE</span><h2>${esc(copy.missionTitle||'The Mission')}</h2><p>${esc(copy.mission||'')}</p></article><article class="prose-panel"><span class="kicker">02 / PROCESS</span><h2>${esc(copy.approachTitle||'How We Work')}</h2><p>${esc(copy.approach||'')}</p></article><article class="prose-panel wide"><span class="kicker">03 / CREATION</span><h2>${esc(copy.aiTitle||'Technology With Intention')}</h2><p>${esc(copy.ai||'')}</p></article></div></div></section><section class="section"><div class="wrap"><div class="section-heading"><div><span class="kicker">OUR FOUNDATION</span><h2>9 Values. One Label.</h2></div></div><div class="values-grid">${values}</div></div></section><section class="section"><div class="wrap"><div class="quote-panel"><p>${esc(copy.closingQuote||'Every artist has a frequency.')}</p></div></div></section>`;
+  const valuesBoxes=(state.values||[]).map((value,i)=>`<button class="value-box ${i===0?'active':''}" type="button" role="tab" aria-selected="${i===0}" data-value-index="${i}"><span class="value-number">${String(value.number).padStart(2,'0')}</span><span class="value-word">${esc(value.word || value.title)}</span><span class="value-label">Quantum Frequency Records</span></button>`).join('');
+  const valuesPanels=(state.values||[]).map((value,i)=>`<article class="value-detail-panel ${i===0?'active':''}" data-value-panel="${i}" ${i===0?'':'hidden'}><span class="kicker">VALUE ${String(value.number).padStart(2,'0')} / 09</span><h3>${esc(value.title)}</h3><p>${esc(value.detail || value.description)}</p></article>`).join('');
+  return `${pageHero('OUR STORY',copy.title||'About Quantum Frequency Records',copy.subtitle||'')}<section class="section"><div class="wrap"><div class="detail-copy" style="max-width:850px;font-size:1.1rem">${esc(copy.intro||'')}</div><div class="admin-grid" style="margin-top:2rem"><article class="prose-panel"><span class="kicker">01 / PURPOSE</span><h2>${esc(copy.missionTitle||'The Mission')}</h2><p>${esc(copy.mission||'')}</p></article><article class="prose-panel"><span class="kicker">02 / PROCESS</span><h2>${esc(copy.approachTitle||'How We Work')}</h2><p>${esc(copy.approach||'')}</p></article><article class="prose-panel wide"><span class="kicker">03 / CREATION</span><h2>${esc(copy.aiTitle||'Technology With Intention')}</h2><p>${esc(copy.ai||'')}</p></article></div></div></section><section class="section values-section"><div class="wrap"><div class="section-heading"><div><span class="kicker">OUR FOUNDATION</span><h2>9 Values. One Label.</h2></div></div><div class="values-boxes" role="tablist" aria-label="Quantum Frequency Records values">${valuesBoxes}</div><div class="value-detail" id="valueDetail" aria-live="polite">${valuesPanels}<div class="value-progress" aria-hidden="true"><span id="valueProgressBar"></span></div></div></div></section><section class="section"><div class="wrap"><div class="quote-panel"><p>${esc(copy.closingQuote||'Every artist has a frequency.')}</p></div></div></section>`;
 }
 
 function renderGallery() {
   const copy=pageCopy('gallery','Gallery','');
   const items=state.records.gallery||[];
-  return `${pageHero(copy.kicker||'VISUAL ARCHIVE',copy.title,copy.subtitle)}<section class="section"><div class="wrap"><div class="card-grid">${items.map(item=>`<article class="content-card"><div class="card-art">${imageTag(recordImage(item),item.title||'Gallery image')}</div><div class="card-body"><h3 class="card-title">${esc(item.title||'Untitled image')}</h3><p class="card-subtitle">${esc(item.category||'')}</p></div></article>`).join('')||emptyState(state.site.emptyStates?.gallery||'',true)}</div></div></section>`;
+  const artists=state.records.artists||[];
+  const groups=[...artists.map(a=>({id:a.id,name:a.name,items:items.filter(i=>i.artistId===a.id)})),
+    {id:'label',name:'Quantum Frequency Records',items:items.filter(i=>!i.artistId||i.artistId==='label')}].filter(g=>g.items.length);
+  const tree=groups.map(group=>{
+    const cats=[...new Set(group.items.map(i=>i.category||'Photos'))];
+    return `<section class="gallery-tree-group"><h2>${esc(group.name)}</h2>${cats.map(cat=>`
+      <div class="gallery-tree-cat"><h3>${esc(cat)}</h3>
+      <div class="card-grid">${group.items.filter(i=>(i.category||'Photos')===cat).map(item=>`<article class="content-card"><div class="card-art">${imageTag(recordImage(item),item.title||'Gallery image')}</div><div class="card-body"><h3 class="card-title">${esc(item.title||'Untitled image')}</h3><p class="card-subtitle">${esc(group.name)} · ${esc(cat)}</p></div></article>`).join('')}</div></div>`).join('')}</section>`;
+  }).join('');
+  return `${pageHero(copy.kicker||'VISUAL ARCHIVE',copy.title,copy.subtitle)}<section class="section"><div class="wrap">${tree||emptyState(state.site.emptyStates?.gallery||'',true)}</div></section>`;
 }
 
 function renderContact() {

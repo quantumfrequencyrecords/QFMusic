@@ -1,0 +1,10 @@
+{
+  "id": "qfr-studio",
+  "title": "Inside The QFR Studio",
+  "category": "Promo/Marketing",
+  "artistId": "label",
+  "image": {
+    "src": "assets/images/home-hero-studio.svg",
+    "alt": "Inside The QFR Studio"
+  }
+}

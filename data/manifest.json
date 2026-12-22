@@ -225,6 +225,14 @@
     {
       "id": "moonflower-radio-cosmic-daydreams-announce",
       "file": "data/news/moonflower-radio-cosmic-daydreams-announce.json"
+    },
+    {
+      "id": "welcome-first-signings",
+      "file": "data/news/welcome-first-signings.json"
+    },
+    {
+      "id": "qfr-youtube-channel-launch",
+      "file": "data/news/qfr-youtube-channel-launch.json"
     }
   ],
   "gallery": [
@@ -315,6 +323,30 @@
     {
       "id": "moonflower-tour-van-nights",
       "file": "data/gallery/moonflower-tour-van-nights.json"
+    },
+    {
+      "id": "qfr-studio",
+      "file": "data/gallery/qfr-studio.json"
+    },
+    {
+      "id": "qfr-mark",
+      "file": "data/gallery/qfr-mark.json"
+    },
+    {
+      "id": "let-the-good-times-roll-artwork",
+      "file": "data/gallery/let-the-good-times-roll-artwork.json"
+    },
+    {
+      "id": "first-rounds-on-me-lyric-video-artwork",
+      "file": "data/gallery/first-rounds-on-me-lyric-video-artwork.json"
+    },
+    {
+      "id": "the-constellation-motel-artwork",
+      "file": "data/gallery/the-constellation-motel-artwork.json"
+    },
+    {
+      "id": "a-thousand-petals-artwork",
+      "file": "data/gallery/a-thousand-petals-artwork.json"
     }
   ],
   "shows": []

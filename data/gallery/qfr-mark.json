@@ -1,0 +1,10 @@
+{
+  "id": "qfr-mark",
+  "title": "The QFR Mark",
+  "category": "Artwork",
+  "artistId": "label",
+  "image": {
+    "src": "assets/qfr-mark.svg",
+    "alt": "The QFR Mark"
+  }
+}

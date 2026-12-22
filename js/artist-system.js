@@ -1,7 +1,7 @@
 import {
   loadData, saveDraft, slugify, esc, asset, formatDate,
   safeExternalUrl, recordImage, pageHero, emptyState, showToast
-} from './core.js?v=20261222e';
+} from './core.js?v=20261222f';
 
 const app = document.getElementById('app');
 const allowedViews = ['profile','news','music','videos','members','gallery','merch'];
@@ -568,6 +568,11 @@ function renderArtistProfile(state, id, view = 'profile') {
 }
 
 function decorateArtistDirectory() {
+  app.querySelectorAll('[data-qf-artist-card]').forEach(card=>{
+    card.addEventListener('click',e=>{
+      if (!card.classList.contains('revealed') && !e.target.closest('a,button')) { card.classList.add('revealed'); }
+    });
+  });
   const search = app.querySelector('#qfArtistSearch');
   const chips = [...app.querySelectorAll('[data-qf-genre]')];
   const cards = [...app.querySelectorAll('[data-qf-artist-card]')];
