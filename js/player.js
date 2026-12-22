@@ -38,13 +38,13 @@ function loadYtApi() {
 export function initPlayer(el) {
   root = el;
   root.innerHTML = `
-  <aside id="qfrPlayer" class="qfr-player pinned" hidden aria-label="Music player">
+  <aside id="qfrPlayer" class="qfr-player pinned" aria-label="Music player">
     <div class="qfr-player-video" id="qfrPlayerVideo" hidden><div id="qfrYtMount"></div></div>
     <img class="qfr-player-cover" id="qfrPlayerCover" src="assets/qfr-mark.svg" alt="">
     <div class="qfr-player-meta">
       <span class="tiny">NOW PLAYING</span>
-      <strong id="qfrPlayerTitle">—</strong>
-      <span id="qfrPlayerArtist">—</span>
+      <strong id="qfrPlayerTitle">Pick a song to play</strong>
+      <span id="qfrPlayerArtist">Quantum Frequency Records</span>
     </div>
     <div class="qfr-player-controls">
       <button type="button" class="qfr-play-btn" id="qfrPlayBtn" aria-label="Play or pause">▶</button>
@@ -62,7 +62,7 @@ export function initPlayer(el) {
     <audio id="qfrAudio" preload="metadata" hidden></audio>
   </aside>
   <button type="button" id="qfrPlayerPill" class="qfr-player-pill" hidden aria-label="Expand player">▶ <span id="qfrPillTitle">Player</span></button>`;
-  bar = $('#qfrPlayer'); audioEl = $('#qfrAudio'); ytWrap = $('#qfrPlayerVideo');
+  bar = $('#qfrPlayer'); audioEl = $('#qfrAudio'); ytWrap = $('#qfrPlayerVideo'); document.body.classList.add('qfr-player-open');
   loadYtApi();
   $('#qfrPlayBtn').addEventListener('click', togglePlay);
   $('#qfrCloseBtn').addEventListener('click', () => {

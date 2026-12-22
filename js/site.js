@@ -1,6 +1,6 @@
-import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js';
-import {initPlayer, playSong, playVideo} from './player.js';
-import {renderAdmin, handleAdminSubmit, handleAdminAction} from './admin.js';
+import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261222b';
+import {initPlayer, playSong, playVideo} from './player.js?v=20261222b';
+import {renderAdmin, handleAdminSubmit, handleAdminAction} from './admin.js?v=20261222b';
 
 let state;
 let trendPeriod = 'weekly';
