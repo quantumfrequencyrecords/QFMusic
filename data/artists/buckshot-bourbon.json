@@ -1,0 +1,45 @@
+{
+  "id": "buckshot-bourbon",
+  "name": "Buckshot Bourbon",
+  "type": "group",
+  "genres": [
+    "Country"
+  ],
+  "hometown": "",
+  "tagline": "Country music, poured straight.",
+  "description": "Buckshot Bourbon is a country band signed to Quantum Frequency Records, led by Tucker Kennedy. Their first album, First Round’s On Me, is streaming now on the Quantum Frequency Records YouTube channel.",
+  "bio": "Buckshot Bourbon is a country band signed to Quantum Frequency Records. Fronted by lead singer and rhythm guitarist Tucker Kennedy, with David Daniels on lead guitar, Colt McCrae on bass and fiddle, and Jackson Reilly on drums, the band writes songs about small towns, long nights and the people who make both worth remembering.\n\nTheir first album, First Round’s On Me, is available now on the Quantum Frequency Records YouTube channel.",
+  "image": {
+    "src": ""
+  },
+  "banner": {
+    "src": ""
+  },
+  "logo": {
+    "src": ""
+  },
+  "memberIds": [
+    "tucker-kennedy",
+    "david-daniels",
+    "colt-mccrae",
+    "jackson-reilly"
+  ],
+  "email": "Buckshotbourbon@outlook.com",
+  "socials": {
+    "youtubePlaylist": "https://www.youtube.com/playlist?list=PLP4B6L1v5n3k",
+    "x": "https://x.com/BuckshotBourbon",
+    "email": "mailto:Buckshotbourbon@outlook.com"
+  },
+  "playlists": [
+    {
+      "title": "All Videos / Music",
+      "url": "https://www.youtube.com/playlist?list=PLP4B6L1v5n3k"
+    },
+    {
+      "title": "First Round’s On Me (Album)",
+      "url": "https://www.youtube.com/playlist?list=PLFSzfsl4qVok"
+    }
+  ],
+  "createdAt": "2026-12-21T21:41:00-05:00",
+  "updatedAt": "2026-12-21T21:41:00-05:00"
+}

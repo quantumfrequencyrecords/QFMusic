@@ -1,0 +1,17 @@
+{
+  "id": "first-rounds-on-me",
+  "title": "First Round’s On Me",
+  "artistId": "buckshot-bourbon",
+  "releaseType": "Album",
+  "releaseDate": "",
+  "genre": "Country",
+  "description": "The first album from Buckshot Bourbon, streaming on the Quantum Frequency Records YouTube channel.",
+  "artwork": {
+    "src": ""
+  },
+  "trackIds": [],
+  "links": {
+    "youtube": "https://www.youtube.com/playlist?list=PLFSzfsl4qVok"
+  },
+  "createdAt": "2026-12-21T21:41:00-05:00"
+}

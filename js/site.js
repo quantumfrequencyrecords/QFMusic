@@ -16,7 +16,7 @@ const routeFor = (type,id) => {
   return `#/${routeMap[type] || type}/${encodeURIComponent(id)}`;
 };
 const routeForRecord = (type,record) => routeFor(type,record.id);
-const socialNames = {instagram:'IG',facebook:'FB',youtube:'YT',tiktok:'TT',spotify:'SP',appleMusic:'AM',x:'X'};
+const socialNames = {instagram:'IG',facebook:'FB',youtube:'YT',tiktok:'TT',spotify:'SP',appleMusic:'AM',x:'X',email:'@',youtubePlaylist:'YT'};
 
 function renderHeader(route) {
   const nav = state.site.navigation || [];
@@ -397,7 +397,7 @@ function renderAlbumDetail(id) {
   const artist=artistFor(album.artistId);
   const tracks=(album.trackIds||[]).map(trackId=>getRecord(state,'songs',trackId)).filter(Boolean);
   const art=recordImage(album)||recordImage(artist);
-  return `${pageHero(album.releaseType||'ALBUM',album.title,artist?.name||'') }<section class="section"><div class="wrap detail-layout"><div>${art?`<img class="detail-art" src="${esc(asset(art))}" alt="${esc(album.title)}">`:'<div class="detail-art"></div>'}</div><div><span class="kicker">${esc(formatDate(album.releaseDate))}</span><h2 class="page-title" style="font-size:3rem">${esc(album.title)}</h2><p class="muted">${esc(artist?.name||'')}</p><p class="detail-copy">${esc(album.description||'')}</p><div class="metadata-grid"><div class="metadata-cell"><span>Genre</span><strong>${esc(album.genre||'—')}</strong></div><div class="metadata-cell"><span>Tracks</span><strong>${tracks.length||album.trackIds?.length||0}</strong></div></div></div></div></section><section class="section"><div class="wrap"><h2 class="page-title" style="font-size:2.8rem">Track Listing</h2><div class="admin-record-list">${tracks.map(songRow).join('')||emptyState('Add song JSON records and reference their IDs in this album JSON.',true)}</div></div></section>`;
+  return `${pageHero(album.releaseType||'ALBUM',album.title,artist?.name||'') }<section class="section"><div class="wrap detail-layout"><div>${art?`<img class="detail-art" src="${esc(asset(art))}" alt="${esc(album.title)}">`:'<div class="detail-art"></div>'}</div><div><span class="kicker">${esc(formatDate(album.releaseDate))}</span><h2 class="page-title" style="font-size:3rem">${esc(album.title)}</h2><p class="muted">${esc(artist?.name||'')}</p><p class="detail-copy">${esc(album.description||'')}</p><div class="metadata-grid"><div class="metadata-cell"><span>Genre</span><strong>${esc(album.genre||'—')}</strong></div><div class="metadata-cell"><span>Tracks</span><strong>${tracks.length||album.trackIds?.length||0}</strong></div></div>${releaseLinks(album)?`<div class="release-links" style="margin-top:1.2rem">${releaseLinks(album)}</div>`:''}</div></div></section><section class="section"><div class="wrap"><h2 class="page-title" style="font-size:2.8rem">Track Listing</h2><div class="admin-record-list">${tracks.map(songRow).join('')||emptyState('Stream the full album on the Quantum Frequency Records YouTube channel using the link above.',false)}</div></div></section>`;
 }
 
 function renderSongDetail(id) {
@@ -442,7 +442,20 @@ function renderGallery() {
 function renderContact() {
   const copy=pageCopy('contact','Get In Touch','');
   const types=state.contact.inquiryTypes||[];
-  return `${pageHero(copy.kicker||'CONNECT WITH QFR',copy.title,copy.subtitle)}<section class="section"><div class="wrap contact-layout"><div class="contact-info"><span class="kicker">START A CONVERSATION</span><h2 class="page-title" style="font-size:3rem">${esc(copy.sideTitle||'Let’s Connect.')}</h2><p>${esc(copy.sideText||'For general questions, artist submissions, licensing, collaborations, feedback or press inquiries, send a note.')}</p>${state.contact.email?`<p><a class="text-link" href="mailto:${esc(state.contact.email)}">${esc(state.contact.email)}</a></p>`:''}<p class="form-note">${esc(state.contact.notice||'')}</p></div><form class="form-stack" id="contactForm"><div class="form-grid"><label>Your name<input name="name" required></label><label>Email address<input name="email" type="email" required></label></div><label>Reason for reaching out<select name="reason">${types.map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join('')}</select></label><label>Artist / song / subject<input name="subject" placeholder="Optional"></label><label>Message<textarea name="message" required placeholder="Tell us what is on your mind..."></textarea></label><button class="btn primary" type="submit">Send Inquiry ↗</button><p class="form-note">This form needs a secure hosted endpoint. Configure the formEndpoint setting in data/contact.json before accepting public submissions.</p></form></div></section>`;
+  const labelSocials=Object.entries(state.footer.socials||{}).filter(([,url])=>safeExternalUrl(url));
+  const directory=[
+    {name:state.footer.labelName||'Quantum Frequency Records',email:state.contact.email,socials:labelSocials},
+    ...(state.records.artists||[]).map(a=>({name:a.name,email:a.email,socials:Object.entries(a.socials||{}).filter(([k,url])=>k!=='email'&&safeExternalUrl(url)),href:routeFor('artists',a.id)}))
+  ];
+  const socialLabel={youtube:'YouTube',youtubePlaylist:'YouTube Playlist',x:'X',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',spotify:'Spotify',appleMusic:'Apple Music'};
+  return `${pageHero(copy.kicker||'CONNECT WITH QFR',copy.title,copy.subtitle)}
+  <section class="section"><div class="wrap contact-layout">
+    <div class="contact-info"><span class="kicker">START A CONVERSATION</span><h2 class="page-title" style="font-size:3rem">${esc(copy.sideTitle||'Let’s Connect.')}</h2><p>${esc(copy.sideText||'For general questions, artist submissions, licensing, collaborations, feedback or press inquiries, send a note.')}</p>
+      <div class="contact-directory">${directory.map(d=>`<div class="contact-card"><h3>${d.href?`<a href="${d.href}">${esc(d.name)}</a>`:esc(d.name)}</h3>${d.email?`<p><a class="text-link" href="mailto:${esc(d.email)}">${esc(d.email)}</a></p>`:''}<div class="release-links">${d.socials.map(([k,url])=>`<a class="release-link" href="${esc(safeExternalUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(socialLabel[k]||k)} ↗</a>`).join('')}</div></div>`).join('')}</div>
+      <p class="form-note">${esc(state.contact.notice||'')}</p>
+    </div>
+    <form class="form-stack" id="contactForm"><div class="form-grid"><label>Your name<input name="name" required></label><label>Email address<input name="email" type="email" required></label></div><label>Reason for reaching out<select name="reason">${types.map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join('')}</select></label><label>Artist / song / subject<input name="subject" placeholder="Optional"></label><label>Message<textarea name="message" required placeholder="Tell us what is on your mind..."></textarea></label><button class="btn primary" type="submit">Send Inquiry ↗</button><p class="form-note">Submitting opens your email app addressed to Quantum Frequency Records.</p></form>
+  </div></section>`;
 }
 
 function renderStore() {

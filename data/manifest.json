@@ -1,7 +1,42 @@
 {
-  "artists": [],
-  "members": [],
-  "albums": [],
+  "artists": [
+    {
+      "id": "buckshot-bourbon",
+      "file": "data/artists/buckshot-bourbon.json"
+    },
+    {
+      "id": "moonflower-radio",
+      "file": "data/artists/moonflower-radio.json"
+    }
+  ],
+  "members": [
+    {
+      "id": "tucker-kennedy",
+      "file": "data/members/tucker-kennedy.json"
+    },
+    {
+      "id": "david-daniels",
+      "file": "data/members/david-daniels.json"
+    },
+    {
+      "id": "colt-mccrae",
+      "file": "data/members/colt-mccrae.json"
+    },
+    {
+      "id": "jackson-reilly",
+      "file": "data/members/jackson-reilly.json"
+    }
+  ],
+  "albums": [
+    {
+      "id": "first-rounds-on-me",
+      "file": "data/albums/first-rounds-on-me.json"
+    },
+    {
+      "id": "cosmic-daydreams",
+      "file": "data/albums/cosmic-daydreams.json"
+    }
+  ],
   "songs": [],
   "videos": [],
   "news": [

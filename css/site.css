@@ -467,3 +467,7 @@ a.platform-chip:hover { color: var(--accent-light); border-color: var(--accent);
   .newsletter-icon { width: 56px; height: 56px; font-size: 1.3rem; }
   .announcement-rail { grid-auto-columns: minmax(250px,85vw); }
 }
+.contact-directory { display: grid; gap: .8rem; margin: 1.4rem 0; }
+.contact-card { border: 1px solid var(--line); background: var(--panel); padding: 1rem 1.1rem; }
+.contact-card h3 { font: 400 1.5rem var(--display); letter-spacing: .05em; margin: 0 0 .45rem; }
+.contact-card p { margin: 0 0 .6rem; }

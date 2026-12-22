@@ -1,0 +1,17 @@
+{
+  "id": "jackson-reilly",
+  "artistId": "buckshot-bourbon",
+  "name": "Jackson Reilly",
+  "role": "Drums",
+  "primaryInstrument": "Drums",
+  "additionalInstruments": [
+    "Percussion"
+  ],
+  "status": "current",
+  "bio": "",
+  "image": {
+    "src": ""
+  },
+  "socials": {},
+  "createdAt": "2026-12-21T21:41:00-05:00"
+}

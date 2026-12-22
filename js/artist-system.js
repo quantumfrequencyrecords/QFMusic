@@ -9,7 +9,7 @@ const allowedViews = ['profile','news','music','videos','shows','members','galle
 const socialLabels = {
   instagram:'Instagram', facebook:'Facebook', youtube:'YouTube',
   tiktok:'TikTok', spotify:'Spotify', appleMusic:'Apple Music',
-  x:'X', website:'Website'
+  x:'X', website:'Website', email:'Email', youtubePlaylist:'YouTube · All Videos/Music'
 };
 
 let qfState = null;

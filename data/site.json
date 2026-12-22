@@ -172,36 +172,16 @@
     "formEndpoint": ""
   },
   "streaming": {
-    "title": "Listen Everywhere",
-    "text": "Quantum Frequency Records releases stream on every major platform.",
+    "title": "Watch & Listen",
+    "text": "Quantum Frequency Records artists publish on the label YouTube channel, with a playlist for every artist and album.",
     "platforms": [
       {
-        "name": "Spotify",
-        "url": ""
+        "name": "YouTube",
+        "url": "https://www.youtube.com/@quantumfrequencyrecords"
       },
       {
-        "name": "Apple Music",
-        "url": ""
-      },
-      {
-        "name": "YouTube Music",
-        "url": ""
-      },
-      {
-        "name": "Amazon Music",
-        "url": ""
-      },
-      {
-        "name": "Tidal",
-        "url": ""
-      },
-      {
-        "name": "Deezer",
-        "url": ""
-      },
-      {
-        "name": "Bandcamp",
-        "url": ""
+        "name": "X · @QFRMusic",
+        "url": "https://x.com/QFRMusic"
       }
     ]
   }

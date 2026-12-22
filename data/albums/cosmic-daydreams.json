@@ -1,0 +1,17 @@
+{
+  "id": "cosmic-daydreams",
+  "title": "Cosmic Daydreams",
+  "artistId": "moonflower-radio",
+  "releaseType": "Album",
+  "releaseDate": "",
+  "genre": "",
+  "description": "The first album from Moonflower Radio, streaming on the Quantum Frequency Records YouTube channel.",
+  "artwork": {
+    "src": ""
+  },
+  "trackIds": [],
+  "links": {
+    "youtube": "https://www.youtube.com/playlist?list=PLZJSkhE83ITM"
+  },
+  "createdAt": "2026-12-21T21:40:00-05:00"
+}

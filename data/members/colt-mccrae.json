@@ -1,0 +1,19 @@
+{
+  "id": "colt-mccrae",
+  "artistId": "buckshot-bourbon",
+  "name": "Colt McCrae",
+  "role": "Bass Guitar",
+  "primaryInstrument": "Bass Guitar",
+  "additionalInstruments": [
+    "Fiddle",
+    "Violin",
+    "Backup Vocals"
+  ],
+  "status": "current",
+  "bio": "",
+  "image": {
+    "src": ""
+  },
+  "socials": {},
+  "createdAt": "2026-12-21T21:41:00-05:00"
+}

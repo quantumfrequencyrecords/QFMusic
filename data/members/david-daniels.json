@@ -1,0 +1,17 @@
+{
+  "id": "david-daniels",
+  "artistId": "buckshot-bourbon",
+  "name": "David Daniels",
+  "role": "Lead Guitar",
+  "primaryInstrument": "Lead Guitar",
+  "additionalInstruments": [
+    "Backup Vocals"
+  ],
+  "status": "current",
+  "bio": "",
+  "image": {
+    "src": ""
+  },
+  "socials": {},
+  "createdAt": "2026-12-21T21:41:00-05:00"
+}

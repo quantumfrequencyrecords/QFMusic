@@ -1,0 +1,37 @@
+{
+  "id": "moonflower-radio",
+  "name": "Moonflower Radio",
+  "genres": [],
+  "hometown": "",
+  "tagline": "Signals from the night side.",
+  "description": "Moonflower Radio is signed to Quantum Frequency Records. Their first album, Cosmic Daydreams, is streaming now on the Quantum Frequency Records YouTube channel.",
+  "bio": "Moonflower Radio is an artist signed to Quantum Frequency Records.\n\nTheir first album, Cosmic Daydreams, is available now on the Quantum Frequency Records YouTube channel.",
+  "image": {
+    "src": ""
+  },
+  "banner": {
+    "src": ""
+  },
+  "logo": {
+    "src": ""
+  },
+  "memberIds": [],
+  "email": "Moonflowerradio@outlook.com",
+  "socials": {
+    "youtubePlaylist": "https://www.youtube.com/playlist?list=PLEQ4vyhX9pSo",
+    "x": "https://x.com/MoonflowerRadio",
+    "email": "mailto:Moonflowerradio@outlook.com"
+  },
+  "playlists": [
+    {
+      "title": "All Videos / Music",
+      "url": "https://www.youtube.com/playlist?list=PLEQ4vyhX9pSo"
+    },
+    {
+      "title": "Cosmic Daydreams (Album)",
+      "url": "https://www.youtube.com/playlist?list=PLZJSkhE83ITM"
+    }
+  ],
+  "createdAt": "2026-12-21T21:40:00-05:00",
+  "updatedAt": "2026-12-21T21:40:00-05:00"
+}
