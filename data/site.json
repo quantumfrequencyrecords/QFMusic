@@ -91,7 +91,7 @@
     "news": "No stories have been published yet. Label announcements and artist updates will appear here.",
     "gallery": "The gallery is ready for its first images.",
     "trending": "Trending selections will appear here once there is activity to feature.",
-    "new": "This space is ready for the next label update. Use Label Studio to choose what appears here."
+    "new": "The next label update lands here first."
   },
   "aboutPage": {
     "title": "A Different Kind Of Record Label.",
@@ -112,13 +112,13 @@
   },
   "legal": {
     "privacyTitle": "Privacy Policy",
-    "privacyText": "This starter site does not include account registration, payment processing or a private customer database. Configure and publish a complete privacy policy before collecting personal information.",
+    "privacyText": "Quantum Frequency Records respects your privacy. This website does not require an account and does not sell personal information. If you contact us by email or join our mailing list, we use the information you provide only to respond to you and to send label news you asked for. You may unsubscribe or ask us to delete your information at any time by emailing QuantumFrequencyRecords@outlook.com. Embedded players and links to services such as YouTube and X are governed by those services' own privacy policies.",
     "termsTitle": "Terms Of Use",
-    "termsText": "Use of this website and its content should be governed by a published terms-of-use policy. Replace this starter text with reviewed legal language before launch.",
+    "termsText": "By using this website you agree to these terms. All music, artwork, text and other content on this site belong to Quantum Frequency Records and its artists unless otherwise noted, and may not be reproduced or redistributed commercially without written permission. You may stream and share links to our content for personal, non-commercial use. We may update this site and these terms at any time. Questions: QuantumFrequencyRecords@outlook.com.",
     "cookieTitle": "Cookie Policy",
-    "cookieText": "This website uses only the storage needed for it to work, such as remembering Label Studio drafts in your own browser. Configure and publish a complete cookie policy before adding analytics or advertising trackers.",
+    "cookieText": "This website uses only the browser storage needed for it to function, such as remembering your player preferences. We do not use advertising trackers. Embedded content from services such as YouTube may set its own cookies under those services' policies.",
     "returnTitle": "Return Policy",
-    "returnText": "Store purchases will be covered by the return policy of the checkout provider shown at the time of purchase. Publish the full QFR return policy here before the store opens."
+    "returnText": "When the QFR Store opens, purchases will be covered by the return and refund policy shown at checkout for the provider handling your order. For any order question, contact QuantumFrequencyRecords@outlook.com and we will make it right."
   },
   "pages": {
     "artists": {

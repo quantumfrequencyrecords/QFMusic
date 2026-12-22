@@ -171,6 +171,63 @@
       "file": "data/news/a-note-from-the-president.json"
     }
   ],
-  "gallery": [],
+  "gallery": [
+    {
+      "id": "buckshot-bourbon-band",
+      "file": "data/gallery/buckshot-bourbon-band.json"
+    },
+    {
+      "id": "moonflower-radio-band",
+      "file": "data/gallery/moonflower-radio-band.json"
+    },
+    {
+      "id": "buckshot-bourbon-banner",
+      "file": "data/gallery/buckshot-bourbon-banner.json"
+    },
+    {
+      "id": "moonflower-radio-banner",
+      "file": "data/gallery/moonflower-radio-banner.json"
+    },
+    {
+      "id": "buckshot-bourbon-logo",
+      "file": "data/gallery/buckshot-bourbon-logo.json"
+    },
+    {
+      "id": "moonflower-radio-logo",
+      "file": "data/gallery/moonflower-radio-logo.json"
+    },
+    {
+      "id": "tucker-kennedy",
+      "file": "data/gallery/tucker-kennedy.json"
+    },
+    {
+      "id": "david-daniels",
+      "file": "data/gallery/david-daniels.json"
+    },
+    {
+      "id": "colt-mccrae",
+      "file": "data/gallery/colt-mccrae.json"
+    },
+    {
+      "id": "jackson-reilly",
+      "file": "data/gallery/jackson-reilly.json"
+    },
+    {
+      "id": "lark-emerson",
+      "file": "data/gallery/lark-emerson.json"
+    },
+    {
+      "id": "ray-arden",
+      "file": "data/gallery/ray-arden.json"
+    },
+    {
+      "id": "paulie-trent",
+      "file": "data/gallery/paulie-trent.json"
+    },
+    {
+      "id": "eric-heinz",
+      "file": "data/gallery/eric-heinz.json"
+    }
+  ],
   "shows": []
 }

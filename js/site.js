@@ -1,6 +1,5 @@
-import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261222c';
-import {initPlayer, playSong, playVideo} from './player.js?v=20261222c';
-import {renderAdmin, handleAdminSubmit, handleAdminAction} from './admin.js?v=20261222c';
+import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261222d';
+import {initPlayer, playSong, playVideo} from './player.js?v=20261222d';
 
 let state;
 let trendPeriod = 'weekly';
@@ -36,7 +35,7 @@ function renderHeader(route) {
     <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
     <aside class="drawer" id="siteDrawer" aria-label="Main navigation">
       <div class="drawer-top"><div class="drawer-brand"><img src="assets/qfr-mark.svg" alt=""><span>${esc(state.site.brand?.shortName || 'QFR')} / MENU</span></div><button class="icon-button" id="drawerClose" type="button" aria-label="Close navigation">×</button></div>
-      <nav>${links}<a href="#/search">Search</a><a href="#/store">Store</a><a href="#/admin">Label Studio</a></nav>
+      <nav>${links}<a href="#/search">Search</a><a href="#/store">Store</a></nav>
       <div class="drawer-bottom">${esc(state.site.brand?.tagline || '')}</div>
     </aside>`;
   const menuButton = document.getElementById('menuButton');
@@ -107,7 +106,7 @@ async function handleNewsletterSubmit(event) {
     window.location.href = `mailto:${state.footer.email}?subject=${subject}&body=${body}`;
     return;
   }
-  showToast('Newsletter signup is not configured yet.');
+  showToast('Please email us to join the mailing list.');
 }
 
 function homeSlotCard(slotId,slot) {
@@ -510,7 +509,6 @@ function renderRoute() {
   else if(page==='store') app.innerHTML=renderStore();
   else if(page==='search') app.innerHTML=renderSearch();
   else if(['privacy','terms','cookies','returns'].includes(page)) app.innerHTML=renderLegal(page);
-  else if(page==='admin') app.innerHTML=`${pageHero('QFR MANAGEMENT','Label Studio','A practical workspace for adding and organizing the label catalog.')}${renderAdmin(state)}`;
   else app.innerHTML=`${pageHero('QFR','Page Not Found','The page you requested is not part of this site.')}<section class="section"><div class="wrap"><a class="btn primary" href="#/home">Return Home</a></div></section>`;
   renderHeader(page);
   renderFooter();
@@ -591,7 +589,7 @@ async function handleContactSubmit(form) {
       window.location.href=`mailto:${state.contact.email}?subject=${subject}&body=${body}`;
       return;
     }
-    showToast('Contact delivery is not configured yet. Add a secure form endpoint or label email in data/contact.json.');
+    showToast('Please email us directly — the address is on this page.');
     return;
   }
   try {
@@ -619,10 +617,8 @@ app.addEventListener('click', async event => {
 app.addEventListener('submit', async event => {
   const form=event.target;
   if(form.matches('#contactForm')) {event.preventDefault();await handleContactSubmit(form);return;}
-  if(form.matches('form[data-admin-form]')) {await handleAdminSubmit(event,state,renderRoute);}
 });
 app.addEventListener('click', async event => {
-  if(event.target.closest('[data-admin-action]')) await handleAdminAction(event,state,renderRoute);
 });
 
 window.addEventListener('hashchange',renderRoute);

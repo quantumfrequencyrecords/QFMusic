@@ -1,0 +1,10 @@
+{
+  "id": "lark-emerson",
+  "title": "Lark Emerson",
+  "category": "Moonflower Radio",
+  "artistId": "moonflower-radio",
+  "image": {
+    "src": "assets/images/members/lark-emerson.svg",
+    "alt": "Lark Emerson"
+  }
+}

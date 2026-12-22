@@ -54,14 +54,6 @@ export async function loadData() {
     records[type] = records[type].filter(Boolean);
   }
   const state = {site, footer, values, manifest, homeFeed, trending, contact, records};
-  try {
-    const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
-    if (draft && draft.version === 1) {
-      for (const key of ['site','footer','values','manifest','homeFeed','trending','contact','records']) {
-        if (draft[key] !== undefined) state[key] = draft[key];
-      }
-    }
-  } catch (error) { console.warn('Unable to read local QFMusic draft', error); }
   for (const type of Object.keys(state.manifest)) {
     state.records[type] ||= [];
     state.manifest[type] ||= [];
@@ -111,7 +103,7 @@ export function pageHero(kicker, title, subtitle = '') {
 }
 
 export function emptyState(message, adminLink = true) {
-  return `<div class="empty-state"><span class="empty-orbit" aria-hidden="true"></span><p>${esc(message)}</p>${adminLink ? '<a class="btn small" href="#/admin">Open Label Studio</a>' : ''}</div>`;
+  return `<div class="empty-state"><span class="empty-orbit" aria-hidden="true"></span><p>${esc(message)}</p></div>`;
 }
 
 export function recordImage(record) {

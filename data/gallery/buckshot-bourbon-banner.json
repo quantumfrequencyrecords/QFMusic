@@ -1,0 +1,10 @@
+{
+  "id": "buckshot-bourbon-banner",
+  "title": "Buckshot Bourbon \u2014 Banner Art",
+  "category": "Artwork",
+  "artistId": "buckshot-bourbon",
+  "image": {
+    "src": "assets/images/artists/buckshot-bourbon-banner.svg",
+    "alt": "Buckshot Bourbon \u2014 Banner Art"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "jackson-reilly",
+  "title": "Jackson Reilly",
+  "category": "Buckshot Bourbon",
+  "artistId": "buckshot-bourbon",
+  "image": {
+    "src": "assets/images/members/jackson-reilly.svg",
+    "alt": "Jackson Reilly"
+  }
+}

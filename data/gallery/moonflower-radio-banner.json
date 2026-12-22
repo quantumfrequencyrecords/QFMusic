@@ -1,0 +1,10 @@
+{
+  "id": "moonflower-radio-banner",
+  "title": "Moonflower Radio \u2014 Banner Art",
+  "category": "Artwork",
+  "artistId": "moonflower-radio",
+  "image": {
+    "src": "assets/images/artists/moonflower-radio-banner.svg",
+    "alt": "Moonflower Radio \u2014 Banner Art"
+  }
+}

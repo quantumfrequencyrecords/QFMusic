@@ -1,0 +1,10 @@
+{
+  "id": "colt-mccrae",
+  "title": "Colt McCrae",
+  "category": "Buckshot Bourbon",
+  "artistId": "buckshot-bourbon",
+  "image": {
+    "src": "assets/images/members/colt-mccrae.svg",
+    "alt": "Colt McCrae"
+  }
+}

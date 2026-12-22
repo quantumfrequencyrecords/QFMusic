@@ -1,8 +1,7 @@
 import {
   loadData, saveDraft, slugify, esc, asset, formatDate,
   safeExternalUrl, recordImage, pageHero, emptyState, showToast
-} from './core.js?v=20261222c';
-import { handleAdminSubmit } from './admin.js?v=20261222c';
+} from './core.js?v=20261222d';
 
 const app = document.getElementById('app');
 const allowedViews = ['profile','news','music','videos','shows','members','gallery','merch'];
@@ -303,7 +302,7 @@ function renderArtistDirectory(state) {
   const copy = state.site?.pages?.artists || {};
   if (!artists.length) {
     return `${pageHero(copy.kicker || 'THE QFR ROSTER', copy.title || 'Signed Artists', copy.subtitle || 'Meet the artists creating the next wave of sound.')}
-      <section class="section qf-artist-directory"><div class="wrap">${emptyState(state.site?.emptyStates?.artists || 'Signed artists will appear here when their profiles are added in Label Studio.', true)}</div></section>`;
+      <section class="section qf-artist-directory"><div class="wrap">${emptyState(state.site?.emptyStates?.artists || 'Signed artists will appear here as the roster grows.', true)}</div></section>`;
   }
   const selected = new URLSearchParams(location.hash.split('?')[1] || '').get('genre') || 'all';
   const groups = selected === 'all'
@@ -384,7 +383,7 @@ function memberPhoto(member) {
 
 function renderMembersView(artist, members) {
   const solo = artist.type === 'solo';
-  if (!members.length) return `<div class="qf-empty-panel"><p class="kicker">${solo?'MEET THE ARTIST':'MEET THE BAND'}</p><h2>${solo?'Artist details coming soon':'Band members coming soon'}</h2><p>Add a member in Label Studio. Every member is stored as a separate JSON record linked to this artist.</p></div>`;
+  if (!members.length) return `<div class="qf-empty-panel"><p class="kicker">${solo?'MEET THE ARTIST':'MEET THE BAND'}</p><h2>${solo?'Artist details coming soon':'Band members coming soon'}</h2><p>Full band details are on the way.</p></div>`;
   return `<section class="qf-artist-view">
     <div class="qf-view-heading"><span class="kicker">${solo?'ARTIST PROFILE':'MEET THE BAND'}</span><h2>${solo?'Meet the Artist':'Meet the Band'}</h2><p>${esc(artist.name)}${solo?'':' members and their roles in the band.'}</p></div>
     <div class="qf-member-grid">
@@ -494,7 +493,7 @@ function renderVideosView(videos, artist) {
 
 function renderNewsView(news) {
   return `<section class="qf-artist-view"><div class="qf-view-heading"><span class="kicker">UPDATES</span><h2>Artist News</h2><p>News, announcements and updates connected to this artist.</p></div>
-    ${news.length?`<div class="news-list">${news.map(item=>`<article class="news-row"><span class="date">${esc((item.category||'NEWS').toUpperCase())} · ${esc(formatDate(item.publishDate))}</span><h3>${esc(item.title)}</h3><p>${esc(item.excerpt||'')}</p><a class="card-action" href="#/news/${encodeURIComponent(item.id)}">Read story ↗</a></article>`).join('')}</div>`:`<p class="muted">Artist news will appear here when a story is associated with this artist in Label Studio.</p>`}
+    ${news.length?`<div class="news-list">${news.map(item=>`<article class="news-row"><span class="date">${esc((item.category||'NEWS').toUpperCase())} · ${esc(formatDate(item.publishDate))}</span><h3>${esc(item.title)}</h3><p>${esc(item.excerpt||'')}</p><a class="card-action" href="#/news/${encodeURIComponent(item.id)}">Read story ↗</a></article>`).join('')}</div>`:`<p class="muted">Artist news and announcements will appear here.</p>`}
   </section>`;
 }
 
@@ -514,7 +513,7 @@ function renderShowsView(shows) {
       const place=[show.venue,[show.city,show.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
       const ticket=safeExternalUrl(show.ticketUrl||'');
       return `<article class="qf-show-card"><div class="qf-show-date"><strong>${esc(show.date?new Date(`${show.date}T12:00:00`).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'TBA')}</strong><span>${esc(show.date?new Date(`${show.date}T12:00:00`).getFullYear():'')}</span></div><div class="qf-show-info"><p class="kicker">${esc((show.status||'announced').replaceAll('-',' ').toUpperCase())}${show.time?` · ${esc(show.time)}`:''}</p><h3>${esc(show.title)}</h3><p>${esc(place||'Venue details to be announced')}</p>${show.description?`<p class="qf-show-description">${esc(show.description)}</p>`:''}</div>${ticket?`<a class="btn small" href="${esc(ticket)}" target="_blank" rel="noopener noreferrer">Tickets ↗</a>`:''}</article>`;
-    }).join('')}</div>`:`<p class="muted">No shows have been announced for this artist yet. Upcoming dates will appear here when they are added in Label Studio.</p>`}
+    }).join('')}</div>`:`<p class="muted">No shows have been announced for this artist yet. Check back for upcoming dates.</p>`}
   </section>`;
 }
 
@@ -662,8 +661,8 @@ async function refreshArtistRoute() {
     setAppHtml(renderArtistDirectory(qfState), decorateArtistDirectory);
   } else if (page==='artist') {
     setAppHtml(renderArtistProfile(qfState,parts[1]||'',parts[2]||'profile'), decorateArtistProfile);
-  } else if (page==='admin') {
-    enhanceAdminForms();
+  } else if (false) {
+    
   }
 }
 
@@ -695,7 +694,6 @@ async function handleEnhancedAdminSubmit(event) {
       const members=memberRowsFromForm(form,artistId);
       if (!members.length) throw new Error('Add at least one member. For a solo act, add the artist as the member.');
       const before=new Set(qfState.records.artists.map(item=>item.id));
-      await handleAdminSubmit(event,qfState,()=>{});
       const artist=qfState.records.artists.find(item=>!before.has(item.id));
       if (!artist) return;
 
@@ -734,7 +732,6 @@ async function handleEnhancedAdminSubmit(event) {
       const title=String(fields.title||'').trim();
       const artistId=String(fields.qfArtistId||'').trim();
       const before=new Set(qfState.records.news.map(item=>item.id));
-      await handleAdminSubmit(event,qfState,()=>{});
       const news=qfState.records.news.find(item=>!before.has(item.id));
       if (news) {
         news.artistId=artistId;
@@ -805,8 +802,7 @@ async function init() {
       // Re-apply the enhanced renderer if the primary renderer wins the race.
       // setAppHtml disconnects this observer while writing, so our own
       // render can never re-trigger this callback in a loop.
-      if (page==='admin') enhanceAdminForms();
-      else if (page==='artists' && !app.querySelector('.qf-artist-directory')) {
+      if (page==='artists' && !app.querySelector('.qf-artist-directory')) {
         setAppHtml(renderArtistDirectory(qfState), decorateArtistDirectory);
       } else if (page==='artist' && !app.querySelector('.qf-artist-tabs, .qf-artist-not-found')) {
         setAppHtml(renderArtistProfile(qfState,parts[1]||'',parts[2]||'profile'), decorateArtistProfile);

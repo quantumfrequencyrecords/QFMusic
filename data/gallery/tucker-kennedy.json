@@ -1,0 +1,10 @@
+{
+  "id": "tucker-kennedy",
+  "title": "Tucker Kennedy",
+  "category": "Buckshot Bourbon",
+  "artistId": "buckshot-bourbon",
+  "image": {
+    "src": "assets/images/members/tucker-kennedy.svg",
+    "alt": "Tucker Kennedy"
+  }
+}

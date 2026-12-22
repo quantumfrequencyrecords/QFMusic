@@ -1,0 +1,10 @@
+{
+  "id": "buckshot-bourbon-band",
+  "title": "Buckshot Bourbon",
+  "category": "Artists",
+  "artistId": "buckshot-bourbon",
+  "image": {
+    "src": "assets/images/artists/buckshot-bourbon-band.svg",
+    "alt": "Buckshot Bourbon"
+  }
+}

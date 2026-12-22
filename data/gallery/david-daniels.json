@@ -1,0 +1,10 @@
+{
+  "id": "david-daniels",
+  "title": "David Daniels",
+  "category": "Buckshot Bourbon",
+  "artistId": "buckshot-bourbon",
+  "image": {
+    "src": "assets/images/members/david-daniels.svg",
+    "alt": "David Daniels"
+  }
+}
