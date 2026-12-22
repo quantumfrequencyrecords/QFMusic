@@ -6,10 +6,12 @@
   "primaryInstrument": "Bass Guitar",
   "additionalInstruments": [],
   "status": "current",
-  "bio": "",
+  "bio": "Paulie Trent, affectionately known as Walnut, is the laid-back foundation of Moonflower Radio. With his long dreadlocks, relaxed approach to life, and unmistakable hippie sensibility, Paulie brings a calming presence to the band's otherwise wandering creative process.\nHe has never been particularly interested in attention or recognition. For Paulie, music is about finding a natural connection between people and allowing that connection to develop without forcing anything.\nHis approach to bass playing reflects exactly that philosophy. Rather than competing with the guitars or attempting to dominate an arrangement, Paulie creates melodic, hypnotic basslines that give the band's music its underlying movement.\nHe has an extraordinary ability to find the pocket within an otherwise complicated arrangement. When the other members begin experimenting with unusual sounds and structures, Paulie provides the steady foundation that keeps everything connected.\nOutside the studio, Paulie is the member who reminds everyone that not every problem needs an immediate solution. He is open-minded, patient, and often sees situations from a completely different perspective than the rest of the group.\nAlthough he rarely seeks the spotlight, the others know that Moonflower Radio would sound like an entirely different band without him.",
   "image": {
     "src": "assets/images/members/paulie-trent.svg"
   },
   "socials": {},
-  "createdAt": "2026-12-21T22:41:00-05:00"
+  "createdAt": "2026-12-21T22:41:00-05:00",
+  "nickname": "Walnut",
+  "personality": "Relaxed, chill, open-minded"
 }

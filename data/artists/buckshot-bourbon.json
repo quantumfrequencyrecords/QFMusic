@@ -3,12 +3,16 @@
   "name": "Buckshot Bourbon",
   "type": "group",
   "genres": [
-    "Country"
+    "Country",
+    "Rock",
+    "Country Rock",
+    "Americana",
+    "EDM"
   ],
-  "hometown": "",
-  "tagline": "Country music, poured straight.",
-  "description": "Buckshot Bourbon is a country band signed to Quantum Frequency Records, led by Tucker Kennedy. Their first album, First Round’s On Me, is streaming now on the Quantum Frequency Records YouTube channel.",
-  "bio": "Buckshot Bourbon is a country band signed to Quantum Frequency Records. Fronted by lead singer and rhythm guitarist Tucker Kennedy, with David Daniels on lead guitar, Colt McCrae on bass and fiddle, and Jackson Reilly on drums, the band writes songs about small towns, long nights and the people who make both worth remembering.\n\nTheir first album, First Round’s On Me, is available now on the Quantum Frequency Records YouTube channel.",
+  "hometown": "Smithtown, NY",
+  "tagline": "Turn it up. Pour it out. Make it a story.",
+  "description": "Buckshot Bourbon turn country-rock storytelling into loud, communal barroom anthems. Built around friendship, humor, rowdy nights and huge singalong moments, the Smithtown, Long Island group blends gritty vocals, electric guitars, stomping rhythms and crowd-ready choruses.",
+  "bio": "Buckshot Bourbon are a four-member country-rock group from Smithtown, New York, built around friendship, barroom stories, humor, rowdy nights and the kind of communal moments that turn an ordinary evening into a story worth remembering. Their sound moves from modern country-rock, acoustic guitar and pedal-steel color into pub rock, Southern rock, anthemic rock and occasional electronic crossover. Gritty male vocals, electric-guitar leads, stomping rhythms, gang vocals, handclaps, crowd call-and-response and huge singalong hooks are recurring signatures.\\n\\nThe lineup is Tucker Kennedy (Tuck) on lead vocals and guitar, David Daniels (Fireball) on guitar and backup vocals, Colt McCrae (Buckshot) on bass and additional roots instruments, and Jackson Reilly (Crash) on drums, percussion and backup vocals. Tucker and David grew up three houses apart in Smithtown and form the band's longstanding foundation. Tucker brings a warm, charismatic frontman presence and a grounded sense of responsibility; David contributes Nashville experience, hard-rock instincts and a quieter intensity. Colt is the band's walking party, instantly social and unmistakable with his American-flag bandana and cape and dramatic handlebar mustache. Jackson is the focused, disciplined engine behind the kit, keeping the music moving even as his relentless rhythms spill onto whatever surface is nearby.\\n\\nTheir catalog ranges from hometown pride and defiant country-rock anthems to beachside party songs, romantic gratitude and barroom singalongs. Songs such as Backroad Rebels, Island Time, How Did I Get This Lucky and First Round's On Me illustrate the band's range while retaining its central identity: big hooks, good stories, humor and a room full of people singing together.",
   "image": {
     "src": "assets/images/artists/buckshot-bourbon-band.svg"
   },
@@ -41,5 +45,7 @@
     }
   ],
   "createdAt": "2026-12-21T21:41:00-05:00",
-  "updatedAt": "2026-12-21T21:41:00-05:00"
+  "updatedAt": "2026-12-21T21:41:00-05:00",
+  "definingSound": "Anthemic, energetic, communal, barroom, storytelling, playful, humorous, gritty, raw, euphoric. Country-rock foundations with modern country, pub rock, Southern rock, anthemic rock and occasional electronic crossover; gritty male vocals, electric-guitar leads, acoustic and pedal-steel color, stomping rhythms, gang vocals, handclaps, call-and-response and large singalong hooks.",
+  "history": "The prior artist-background profile identifies 2019 as the formation year; the current artist source record does not contain a confirmed formation date, so the structured Formed Date is intentionally blank pending confirmation. Current source notes record a QFR signing date of 2024-11-02, while an earlier supplied profile states 2026-05-02. This conflict is unresolved; Signed Date is intentionally blank pending confirmation. Existing source tags include EDM alongside Country, Rock, Country Rock and Americana; retain the tag but review whether it is intended as a defining genre."
 }

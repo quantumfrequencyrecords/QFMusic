@@ -5,13 +5,20 @@
   "role": "Lead Guitar",
   "primaryInstrument": "Electric Guitar",
   "additionalInstruments": [
-    "Backup Vocals"
+    "Backup Vocals",
+    "Lead Guitar",
+    "Bass Guitar",
+    "Acoustic Guitar",
+    "Banjo",
+    "Mandolin"
   ],
   "status": "current",
-  "bio": "",
+  "bio": "The band's firepower. David brings Nashville experience, hard-rock instincts, and an intensity that turns even a simple country progression into something capable of shaking a room. He grew up three houses away from Tucker Kennedy in Smithtown and is one of the band's founding friends.",
   "image": {
     "src": "assets/images/members/david-daniels.svg"
   },
   "socials": {},
-  "createdAt": "2026-12-21T21:41:00-05:00"
+  "createdAt": "2026-12-21T21:41:00-05:00",
+  "nickname": "Fireball",
+  "personality": "Quiet and chill; observant and economical with words. Brings a more intense musical edge through Nashville experience and hard-rock instincts. His calm presence contrasts with Colt's social chaos."
 }

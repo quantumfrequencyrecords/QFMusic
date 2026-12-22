@@ -5,13 +5,16 @@
   "role": "Drums",
   "primaryInstrument": "Drums",
   "additionalInstruments": [
-    "Percussion"
+    "Percussion",
+    "Backup Vocals"
   ],
   "status": "current",
-  "bio": "",
+  "bio": "The silent engine of Buckshot Bourbon. Jackson is disciplined, focused, and almost unnervingly consistent behind the kit. The band jokes that while everyone else brings the party, Crash makes sure the party stays on time.",
   "image": {
     "src": "assets/images/members/jackson-reilly.svg"
   },
   "socials": {},
-  "createdAt": "2026-12-21T21:41:00-05:00"
+  "createdAt": "2026-12-21T21:41:00-05:00",
+  "nickname": "Crash",
+  "personality": "Disciplined, focused, quiet and almost unnervingly consistent behind the kit. Relentlessly taps rhythms on nearby surfaces; the band jokes that he keeps the party on time."
 }

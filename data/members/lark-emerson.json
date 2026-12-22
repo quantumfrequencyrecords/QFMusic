@@ -5,13 +5,17 @@
   "role": "Lead Vocals",
   "primaryInstrument": "Acoustic Guitar",
   "additionalInstruments": [
-    "Keyboard"
+    "Keyboard",
+    "Synthesizer",
+    "Piano"
   ],
   "status": "current",
-  "bio": "",
+  "bio": "Lark Emerson is the voice and emotional center of Moonflower Radio. Known to his closest friends as ‘M’ or ‘Em’ short for Emerson, Lark has always approached music as a way of understanding the world around him. Quiet, thoughtful, and naturally philosophical, he has a tendency to notice the little things that other people overlook.\nHis songwriting often begins with an observation, a passing conversation, or a feeling he cannot quite explain. Rather than writing directly about events, Lark prefers to create imagery that allows listeners to find their own meaning within his lyrics. Highways, oceans, stars, memories, and the complicated nature of human relationships appear repeatedly throughout his work.\nMusically, his understated vocal delivery, emotional piano playing and atmospheric synth sounds give Moonflower Radio its distinctive identity. He rarely feels the need to overpower a song. Instead, he understands that sometimes the most meaningful moments happen when there is room for silence.\nLark is also the member most likely to disappear into his thoughts during rehearsal. He can spend an entire evening working through a single lyrical idea, often unaware that everyone else has already gone home.\nDespite his introspective nature, he genuinely wants to share his music with the world. He believes that if a song can make someone feel understood, even for a moment, then it has accomplished something worthwhile.",
   "image": {
     "src": "assets/images/members/lark-emerson.svg"
   },
   "socials": {},
-  "createdAt": "2026-12-21T22:41:00-05:00"
+  "createdAt": "2026-12-21T22:41:00-05:00",
+  "nickname": "Em or M",
+  "personality": "Hippie, poetic, philosophical, easygoing"
 }

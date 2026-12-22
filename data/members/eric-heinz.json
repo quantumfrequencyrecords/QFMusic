@@ -4,12 +4,16 @@
   "name": "Eric Heinz",
   "role": "Drums",
   "primaryInstrument": "Drums",
-  "additionalInstruments": [],
+  "additionalInstruments": [
+    "Percussion"
+  ],
   "status": "current",
-  "bio": "Tall and built, but a big mushy bear behind the kit.",
+  "bio": "Eric Heinz, better known as Bear, is the gentle giant behind Moonflower Radio's rhythmic foundation.\nStanding an imposing six feet eight inches tall, Eric is easily the most physically intimidating-looking member of the band. In reality, he is probably the kindest and most helpful person anyone could meet.\nHe has a natural instinct for making people feel welcome. Whether it is helping carry equipment, lending someone a hand, or checking in on a friend who seems a little down, Eric is always the first to offer support.\nBehind the drums, however, he becomes the band's engine.\nEric combines classic rock grooves, hypnotic rhythms, and loose improvisation to give Moonflower Radio its distinctive movement. He understands the importance of restraint just as much as power, allowing songs to breathe before gradually building them into something much larger.\nHis playing gives the group the freedom to experiment without losing their connection to the music.\nWithin the band, Eric is almost universally liked. His easygoing personality balances Ray's intensity, Lark's tendency to disappear into his thoughts, and Paulie's already relaxed temperament.\nThe others joke that Bear is incapable of having a bad day, although everyone knows that he simply prefers making other people feel better before worrying about himself.",
   "image": {
     "src": "assets/images/members/eric-heinz.svg"
   },
   "socials": {},
-  "createdAt": "2026-12-21T22:41:00-05:00"
+  "createdAt": "2026-12-21T22:41:00-05:00",
+  "nickname": "Bear",
+  "personality": "Mushy, lovable, generous, supportive"
 }

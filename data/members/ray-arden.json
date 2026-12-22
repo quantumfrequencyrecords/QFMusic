@@ -5,13 +5,16 @@
   "role": "Electric Guitar",
   "primaryInstrument": "Electric Guitar",
   "additionalInstruments": [
-    "Effects & Pedals"
+    "Lead Guitar",
+    "Guitar Pedal Board"
   ],
   "status": "current",
-  "bio": "Founder of Moonflower Radio, Ray Arden handles the band’s effects and pedal work, shaping the textures behind their sound.",
+  "bio": "Ray Arden, better known around the group as Hippie Joe, is Moonflower Radio's resident sound explorer and the elder statesman of the band.\nRay has spent years developing an almost obsessive relationship with guitar sounds. Pickups, amplifiers, effects pedals, vintage equipment, and unusual recording techniques are all part of his endless search for the perfect tone.\nHe believes that a guitar should do more than provide a melody. It should create an atmosphere, tell a story, and become part of the emotional identity of a song.\nHis playing is one of the most recognizable elements of Moonflower Radio. He combines traditional guitar instincts with psychedelic experimentation, often creating textures that feel as though they are floating somewhere behind the rest of the music.\nRay is also the group's unofficial historian. He regularly tells stories about how things used to be, remembers details from performances years earlier, and has an almost endless collection of opinions about music, musicians, and the evolution of the Jersey Shore scene.\nDespite his serious approach to music, Ray genuinely enjoys being part of a band that embraces experimentation. He sees Moonflower Radio as the realization of a dream he has carried for much of his life.\nHe is the glue that holds the group together when their creative ambitions threaten to take them in four different directions.",
   "image": {
     "src": "assets/images/members/ray-arden.svg"
   },
   "socials": {},
-  "createdAt": "2026-12-21T22:41:00-05:00"
+  "createdAt": "2026-12-21T22:41:00-05:00",
+  "nickname": "Hippie Joe",
+  "personality": "Driven, serious, nostalgic"
 }

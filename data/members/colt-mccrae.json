@@ -5,15 +5,18 @@
   "role": "Bass Guitar",
   "primaryInstrument": "Bass Guitar",
   "additionalInstruments": [
-    "Fiddle",
-    "Violin",
-    "Backup Vocals"
+    "Banjo",
+    "Mandolin",
+    "Harmonica",
+    "Percussion"
   ],
   "status": "current",
-  "bio": "",
+  "bio": "The band's walking party. Colt is impossible to miss onstage, combining musical enthusiasm with his trademark American-flag bandana, cape, handlebar mustache, and larger-than-life personality. He plays bass and adds banjo, mandolin, harmonica and percussion.",
   "image": {
     "src": "assets/images/members/colt-mccrae.svg"
   },
   "socials": {},
-  "createdAt": "2026-12-21T21:41:00-05:00"
+  "createdAt": "2026-12-21T21:41:00-05:00",
+  "nickname": "Buckshot",
+  "personality": "The band's walking party: outgoing, chaotic, playful, humorous and instantly social. Larger-than-life stage presence, instantly befriends people, and contributes social chaos while Tucker tries to keep things organized."
 }

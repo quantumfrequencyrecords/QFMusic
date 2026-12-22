@@ -5,13 +5,18 @@
   "role": "Lead Singer",
   "primaryInstrument": "Acoustic Guitar",
   "additionalInstruments": [
-    "Harmonica"
+    "Lead Vocals",
+    "Electric Guitar",
+    "Harmonica",
+    "Mandolin"
   ],
   "status": "current",
-  "bio": "",
+  "bio": "The heart and frontman of Buckshot Bourbon. Tuck brings a warm, charismatic presence to the stage and writes with the confidence of someone who knows exactly where he came from. He grew up three houses away from David Daniels in Smithtown. His younger brother, Sawyer Kennedy, is also signed to QFR as a solo country artist.",
   "image": {
     "src": "assets/images/members/tucker-kennedy.svg"
   },
   "socials": {},
-  "createdAt": "2026-12-21T21:41:00-05:00"
+  "createdAt": "2026-12-21T21:41:00-05:00",
+  "nickname": "Tuck",
+  "personality": "Warm, charismatic, grounded and responsible; the band's frontman and often the counterweight to Colt's chaos. Tries to keep Jackson's drumming under control when it spreads to inappropriate surfaces."
 }
