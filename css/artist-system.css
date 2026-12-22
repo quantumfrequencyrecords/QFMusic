@@ -48,7 +48,7 @@
 .qf-view-heading h2 { font:400 clamp(2.2rem,5vw,3.6rem)/1 var(--display); margin:.4rem 0 .55rem; }
 .qf-view-heading p { color:var(--muted); margin:0; line-height:1.6; }
 .qf-profile-intro { display:grid; grid-template-columns:minmax(150px,250px) minmax(0,1fr); gap:2rem; align-items:start; }
-.qf-profile-photo { width:100%; aspect-ratio:1/1; object-fit:cover; border:1px solid rgba(46,230,214,.25); }
+.qf-profile-photo { width:100%; aspect-ratio:16/10; object-fit:cover; object-position:center top; border:1px solid rgba(46,230,214,.25); }
 .qf-profile-intro h2 { font:400 clamp(2.2rem,4vw,3.5rem)/1 var(--display); margin:.4rem 0 .75rem; }
 .qf-profile-description { font-size:1.05rem; line-height:1.65; color:var(--fg); }
 .qf-profile-bio { color:var(--muted); line-height:1.75; white-space:pre-line; }
@@ -76,8 +76,8 @@
 .qf-member-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
 .qf-member-grid.compact { grid-template-columns:repeat(4,minmax(0,1fr)); margin:1rem 0; }
 .qf-member-card { background:linear-gradient(145deg,#0c171e,#080d12); border:1px solid rgba(46,230,214,.18); min-width:0; overflow:hidden; }
-.qf-member-photo { aspect-ratio:4/3; background:#0a1318; overflow:hidden; }
-.qf-member-photo img { width:100%; height:100%; object-fit:cover; }
+.qf-member-photo { aspect-ratio:4/5; background:#0a1318; overflow:hidden; }
+.qf-member-photo img { width:100%; height:100%; object-fit:cover; object-position:center top; }
 .qf-member-photo-placeholder { width:100%; height:100%; min-height:160px; display:grid; place-items:center; color:var(--accent); font:400 3rem/1 var(--display); background:radial-gradient(circle,rgba(46,230,214,.14),transparent 70%); }
 .qf-member-content { padding:1rem; }
 .qf-member-content h3 { font:400 1.75rem/1 var(--display); margin:.4rem 0; }
