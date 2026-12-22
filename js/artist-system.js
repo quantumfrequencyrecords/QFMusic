@@ -455,10 +455,40 @@ function renderMusicView(albums, songs) {
     <h3 class="qf-subheading">Singles & Songs</h3>${songRows||`<p class="muted">Songs will appear here when added to the catalog.</p>`}</section>`;
 }
 
-function renderVideosView(videos) {
-  return `<section class="qf-artist-view"><div class="qf-view-heading"><span class="kicker">WATCH</span><h2>Videos</h2><p>Music videos, visualizers, live performances and behind-the-scenes footage.</p></div>
-    ${videos.length?`<div class="card-grid">${videos.map(video=>`
-      <article class="content-card"><div class="card-art">${recordImage(video)?`<img src="${esc(asset(recordImage(video)))}" alt="${esc(video.title)}">`:''}</div><div class="card-body"><p class="card-kicker">${esc(video.category||'VIDEO')}</p><h3 class="card-title">${esc(video.title)}</h3><p class="card-excerpt">${esc(video.description||'')}</p><button type="button" class="btn small primary" data-action="play-video" data-id="${esc(video.id)}">Play video ▶</button></div></article>`).join('')}</div>`:`<p class="muted">Videos for this artist will appear here when added.</p>`}
+function youtubePlaylistId(url = '') {
+  try { return new URL(url).searchParams.get('list') || ''; } catch { return ''; }
+}
+
+function renderVideosView(videos, artist) {
+  const playlists = (artist?.playlists || [])
+    .map(pl => ({ title: pl.title || 'Playlist', url: pl.url || '', listId: youtubePlaylistId(pl.url || '') }))
+    .filter(pl => pl.listId);
+  if (!playlists.length && artist?.socials?.youtubePlaylist) {
+    const listId = youtubePlaylistId(artist.socials.youtubePlaylist);
+    if (listId) playlists.push({ title: 'All Videos / Music', url: artist.socials.youtubePlaylist, listId });
+  }
+  const main = playlists[0];
+  const player = main ? `
+    <div class="qf-playlist-player">
+      <div class="qf-playlist-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(main.listId)}&rel=0"
+          title="${esc(artist.name)} — ${esc(main.title)} on YouTube"
+          loading="eager" referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+      <div class="qf-playlist-bar">
+        <div><span class="kicker">NOW PLAYING</span><strong>${esc(artist.name)} — ${esc(main.title)}</strong></div>
+        <div class="qf-playlist-actions">
+          ${playlists.map(pl=>`<button type="button" class="btn small${pl===main?' primary':''}" data-action="load-playlist" data-list="${esc(pl.listId)}" data-title="${esc(pl.title)}">${esc(pl.title)}</button>`).join('')}
+          <a class="btn small" href="${esc(main.url)}" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+        </div>
+      </div>
+    </div>` : '';
+  return `<section class="qf-artist-view"><div class="qf-view-heading"><span class="kicker">WATCH</span><h2>Videos</h2><p>Every ${esc(artist?.name || 'artist')} video and song, streaming from the Quantum Frequency Records YouTube channel.</p></div>
+    ${player}
+    ${videos.length?`<h3 class="qf-subheading">Featured Videos</h3><div class="card-grid">${videos.map(video=>`
+      <article class="content-card"><div class="card-art">${recordImage(video)?`<img src="${esc(asset(recordImage(video)))}" alt="${esc(video.title)}">`:''}</div><div class="card-body"><p class="card-kicker">${esc(video.category||'VIDEO')}</p><h3 class="card-title">${esc(video.title)}</h3><p class="card-excerpt">${esc(video.description||'')}</p><button type="button" class="btn small primary" data-action="play-video" data-id="${esc(video.id)}">Play video ▶</button></div></article>`).join('')}</div>`:(main?'':`<p class="muted">Videos for this artist will appear here when added.</p>`)}
   </section>`;
 }
 
@@ -514,7 +544,7 @@ function renderArtistProfile(state, id, view = 'profile') {
   if (view === 'profile') content = renderProfileView(state,artist,members,albums,songs,videos,news);
   else if (view === 'news') content = renderNewsView(news);
   else if (view === 'music') content = renderMusicView(albums,songs);
-  else if (view === 'videos') content = renderVideosView(videos);
+  else if (view === 'videos') content = renderVideosView(videos, artist);
   else if (view === 'shows') content = renderShowsView(shows);
   else if (view === 'members') content = renderMembersView(artist,members);
   else if (view === 'gallery') content = renderGalleryView(gallery);
@@ -571,6 +601,14 @@ function decorateArtistDirectory() {
 }
 
 function decorateArtistProfile() {
+  app.querySelectorAll('[data-action="load-playlist"]').forEach(button=>button.addEventListener('click',()=>{
+    const frame=app.querySelector('.qf-playlist-frame iframe');
+    if (!frame || !button.dataset.list) return;
+    frame.src=`https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(button.dataset.list)}&rel=0&autoplay=1`;
+    const nowPlaying=app.querySelector('.qf-playlist-bar strong');
+    if (nowPlaying && button.dataset.title) nowPlaying.textContent=nowPlaying.textContent.replace(/—.*$/, `— ${button.dataset.title}`);
+    app.querySelectorAll('[data-action="load-playlist"]').forEach(item=>item.classList.toggle('primary',item===button));
+  }));
   app.querySelectorAll('[data-qf-gallery-filter]').forEach(button=>button.addEventListener('click',()=>{
     const selected=button.dataset.qfGalleryFilter||'All';
     app.querySelectorAll('[data-qf-gallery-filter]').forEach(item=>item.classList.toggle('active',item===button));

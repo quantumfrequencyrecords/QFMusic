@@ -158,3 +158,10 @@
 .qf-show-info>p:not(.kicker) { color:var(--muted); font-size:.82rem; margin:.3rem 0; }
 .qf-show-description { line-height:1.55; }
 @media (max-width:600px) { .qf-show-card { grid-template-columns:62px minmax(0,1fr); } .qf-show-card>.btn { grid-column:2; justify-self:start; } }
+
+.qf-playlist-player { border:1px solid rgba(46,230,214,.25); background:#05090d; margin-bottom:1.6rem; }
+.qf-playlist-frame { position:relative; aspect-ratio:16/9; background:#000; }
+.qf-playlist-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.qf-playlist-bar { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between; padding:1rem 1.1rem; }
+.qf-playlist-bar strong { display:block; font-size:1.05rem; margin-top:.2rem; }
+.qf-playlist-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
