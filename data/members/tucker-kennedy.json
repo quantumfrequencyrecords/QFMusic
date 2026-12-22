@@ -3,14 +3,14 @@
   "artistId": "buckshot-bourbon",
   "name": "Tucker Kennedy",
   "role": "Lead Singer",
-  "primaryInstrument": "Rhythm Guitar",
+  "primaryInstrument": "Acoustic Guitar",
   "additionalInstruments": [
     "Harmonica"
   ],
   "status": "current",
   "bio": "",
   "image": {
-    "src": ""
+    "src": "assets/images/members/tucker-kennedy.svg"
   },
   "socials": {},
   "createdAt": "2026-12-21T21:41:00-05:00"
