@@ -1,0 +1,15 @@
+{
+  "id": "eric-heinz",
+  "artistId": "moonflower-radio",
+  "name": "Eric Heinz",
+  "role": "Drums",
+  "primaryInstrument": "Drums",
+  "additionalInstruments": [],
+  "status": "current",
+  "bio": "Tall and built, but a big mushy bear behind the kit.",
+  "image": {
+    "src": "assets/images/members/eric-heinz.svg"
+  },
+  "socials": {},
+  "createdAt": "2026-12-21T22:41:00-05:00"
+}

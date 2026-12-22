@@ -4,7 +4,7 @@
   "genres": [],
   "hometown": "",
   "tagline": "Signals from the night side.",
-  "description": "Moonflower Radio is signed to Quantum Frequency Records. Their first album, Cosmic Daydreams, is streaming now on the Quantum Frequency Records YouTube channel.",
+  "description": "Moonflower Radio is a four-piece band signed to Quantum Frequency Records — Lark Emerson, Ray Arden, Paulie Trent and Eric Heinz. Their first album, Cosmic Daydreams, is streaming now on the Quantum Frequency Records YouTube channel.",
   "bio": "Moonflower Radio is an artist signed to Quantum Frequency Records.\n\nTheir first album, Cosmic Daydreams, is available now on the Quantum Frequency Records YouTube channel.",
   "image": {
     "src": "assets/images/artists/moonflower-radio-band.svg"
@@ -15,7 +15,12 @@
   "logo": {
     "src": "assets/images/artists/moonflower-radio-logo.svg"
   },
-  "memberIds": [],
+  "memberIds": [
+    "lark-emerson",
+    "ray-arden",
+    "paulie-trent",
+    "eric-heinz"
+  ],
   "email": "Moonflowerradio@outlook.com",
   "socials": {
     "youtubePlaylist": "https://www.youtube.com/playlist?list=PLEQ4vyhX9pSo",

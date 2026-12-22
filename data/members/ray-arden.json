@@ -1,0 +1,17 @@
+{
+  "id": "ray-arden",
+  "artistId": "moonflower-radio",
+  "name": "Ray Arden",
+  "role": "Electric Guitar",
+  "primaryInstrument": "Electric Guitar",
+  "additionalInstruments": [
+    "Effects & Pedals"
+  ],
+  "status": "current",
+  "bio": "Founder of Moonflower Radio, Ray Arden handles the band’s effects and pedal work, shaping the textures behind their sound.",
+  "image": {
+    "src": ""
+  },
+  "socials": {},
+  "createdAt": "2026-12-21T22:41:00-05:00"
+}

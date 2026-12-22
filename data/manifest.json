@@ -25,6 +25,22 @@
     {
       "id": "jackson-reilly",
       "file": "data/members/jackson-reilly.json"
+    },
+    {
+      "id": "lark-emerson",
+      "file": "data/members/lark-emerson.json"
+    },
+    {
+      "id": "ray-arden",
+      "file": "data/members/ray-arden.json"
+    },
+    {
+      "id": "paulie-trent",
+      "file": "data/members/paulie-trent.json"
+    },
+    {
+      "id": "eric-heinz",
+      "file": "data/members/eric-heinz.json"
     }
   ],
   "albums": [

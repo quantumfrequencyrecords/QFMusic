@@ -1,0 +1,15 @@
+{
+  "id": "paulie-trent",
+  "artistId": "moonflower-radio",
+  "name": "Paulie Trent",
+  "role": "Bass Guitar",
+  "primaryInstrument": "Bass Guitar",
+  "additionalInstruments": [],
+  "status": "current",
+  "bio": "",
+  "image": {
+    "src": "assets/images/members/paulie-trent.svg"
+  },
+  "socials": {},
+  "createdAt": "2026-12-21T22:41:00-05:00"
+}
