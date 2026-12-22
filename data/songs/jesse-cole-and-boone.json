@@ -1,0 +1,28 @@
+{
+  "id": "jesse-cole-and-boone",
+  "title": "Jesse Cole and Boone",
+  "artistId": "buckshot-bourbon",
+  "albumId": "",
+  "releaseType": "single",
+  "releaseDate": "2026-09-25",
+  "genre": "Country",
+  "mood": "",
+  "description": "Jesse Cole and Boone by Buckshot Bourbon, streaming on the Quantum Frequency Records YouTube channel.",
+  "lyrics": "",
+  "audio": {
+    "src": ""
+  },
+  "artwork": {
+    "src": "https://i4.ytimg.com/vi/CF7MSuYYNis/hqdefault.jpg"
+  },
+  "youtubeId": "CF7MSuYYNis",
+  "youtubeUrl": "https://www.youtube.com/watch?v=CF7MSuYYNis",
+  "links": {
+    "youtube": "https://www.youtube.com/watch?v=CF7MSuYYNis"
+  },
+  "credits": {
+    "writers": [],
+    "producers": []
+  },
+  "createdAt": "2026-09-25T23:07:42+00:00"
+}

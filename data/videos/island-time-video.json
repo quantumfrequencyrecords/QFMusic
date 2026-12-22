@@ -1,0 +1,14 @@
+{
+  "id": "island-time-video",
+  "title": "Island Time",
+  "artistId": "buckshot-bourbon",
+  "releaseDate": "2026-09-24",
+  "category": "Music Video",
+  "description": "Island Time by Buckshot Bourbon, streaming on the Quantum Frequency Records YouTube channel.",
+  "youtubeId": "bujnrc6lZ6I",
+  "youtubeUrl": "https://www.youtube.com/watch?v=bujnrc6lZ6I",
+  "thumbnail": {
+    "src": "https://i3.ytimg.com/vi/bujnrc6lZ6I/hqdefault.jpg"
+  },
+  "createdAt": "2026-09-24T05:01:32+00:00"
+}

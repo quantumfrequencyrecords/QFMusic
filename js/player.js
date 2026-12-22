@@ -53,6 +53,10 @@ export function initPlayer(root) {
 }
 
 export function playSong(song, artist) {
+  if (song?.youtubeId || isYoutube(song?.youtubeUrl || '')) {
+    playVideo({title: song.title, youtubeId: song.youtubeId || '', youtubeUrl: song.youtubeUrl || ''});
+    return;
+  }
   const source = song?.audio?.src || song?.audioUrl || '';
   if (!source) {
     showToast('This song is in the catalog, but an audio file has not been attached yet.');

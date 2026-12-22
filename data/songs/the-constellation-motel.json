@@ -1,0 +1,28 @@
+{
+  "id": "the-constellation-motel",
+  "title": "The Constellation Motel",
+  "artistId": "moonflower-radio",
+  "albumId": "",
+  "releaseType": "single",
+  "releaseDate": "2026-09-22",
+  "genre": "Psychedelic Indie Rock",
+  "mood": "",
+  "description": "The Constellation Motel by Moonflower Radio, streaming on the Quantum Frequency Records YouTube channel.",
+  "lyrics": "",
+  "audio": {
+    "src": ""
+  },
+  "artwork": {
+    "src": "https://i4.ytimg.com/vi/WAo3ZVlv4Qw/hqdefault.jpg"
+  },
+  "youtubeId": "WAo3ZVlv4Qw",
+  "youtubeUrl": "https://www.youtube.com/watch?v=WAo3ZVlv4Qw",
+  "links": {
+    "youtube": "https://www.youtube.com/watch?v=WAo3ZVlv4Qw"
+  },
+  "credits": {
+    "writers": [],
+    "producers": []
+  },
+  "createdAt": "2026-09-22T02:12:03+00:00"
+}

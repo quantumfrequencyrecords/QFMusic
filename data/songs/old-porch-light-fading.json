@@ -1,0 +1,28 @@
+{
+  "id": "old-porch-light-fading",
+  "title": "Old Porch Light Fading",
+  "artistId": "buckshot-bourbon",
+  "albumId": "",
+  "releaseType": "single",
+  "releaseDate": "2026-10-06",
+  "genre": "Country",
+  "mood": "",
+  "description": "Old Porch Light Fading by Buckshot Bourbon, streaming on the Quantum Frequency Records YouTube channel.",
+  "lyrics": "",
+  "audio": {
+    "src": ""
+  },
+  "artwork": {
+    "src": "https://i3.ytimg.com/vi/6KcvvIu5ly4/hqdefault.jpg"
+  },
+  "youtubeId": "6KcvvIu5ly4",
+  "youtubeUrl": "https://www.youtube.com/watch?v=6KcvvIu5ly4",
+  "links": {
+    "youtube": "https://www.youtube.com/watch?v=6KcvvIu5ly4"
+  },
+  "credits": {
+    "writers": [],
+    "producers": []
+  },
+  "createdAt": "2026-10-06T20:20:06+00:00"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "let-the-good-times-roll",
+  "title": "Let The Good Times Roll",
+  "artistId": "buckshot-bourbon",
+  "albumId": "",
+  "releaseType": "single",
+  "releaseDate": "2026-09-21",
+  "genre": "Country",
+  "mood": "",
+  "description": "Let The Good Times Roll by Buckshot Bourbon, streaming on the Quantum Frequency Records YouTube channel.",
+  "lyrics": "",
+  "audio": {
+    "src": ""
+  },
+  "artwork": {
+    "src": "https://i4.ytimg.com/vi/WFB1nb0dPjw/hqdefault.jpg"
+  },
+  "youtubeId": "WFB1nb0dPjw",
+  "youtubeUrl": "https://www.youtube.com/watch?v=WFB1nb0dPjw",
+  "links": {
+    "youtube": "https://www.youtube.com/watch?v=WFB1nb0dPjw"
+  },
+  "credits": {
+    "writers": [],
+    "producers": []
+  },
+  "createdAt": "2026-09-21T20:10:58+00:00"
+}

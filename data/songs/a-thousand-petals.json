@@ -1,0 +1,28 @@
+{
+  "id": "a-thousand-petals",
+  "title": "A Thousand Petals",
+  "artistId": "moonflower-radio",
+  "albumId": "",
+  "releaseType": "single",
+  "releaseDate": "2026-11-06",
+  "genre": "Psychedelic Indie Rock",
+  "mood": "",
+  "description": "A Thousand Petals by Moonflower Radio, streaming on the Quantum Frequency Records YouTube channel.",
+  "lyrics": "",
+  "audio": {
+    "src": ""
+  },
+  "artwork": {
+    "src": "https://i2.ytimg.com/vi/ayhL4vT9Qmw/hqdefault.jpg"
+  },
+  "youtubeId": "ayhL4vT9Qmw",
+  "youtubeUrl": "https://www.youtube.com/watch?v=ayhL4vT9Qmw",
+  "links": {
+    "youtube": "https://www.youtube.com/watch?v=ayhL4vT9Qmw"
+  },
+  "credits": {
+    "writers": [],
+    "producers": []
+  },
+  "createdAt": "2026-11-06T03:53:33+00:00"
+}

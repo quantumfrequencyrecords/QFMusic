@@ -1,0 +1,28 @@
+{
+  "id": "high-tonight-gone-tomorrow",
+  "title": "High Tonight, Gone Tomorrow",
+  "artistId": "buckshot-bourbon",
+  "albumId": "",
+  "releaseType": "single",
+  "releaseDate": "2026-09-22",
+  "genre": "Country",
+  "mood": "",
+  "description": "High Tonight, Gone Tomorrow by Buckshot Bourbon, streaming on the Quantum Frequency Records YouTube channel.",
+  "lyrics": "",
+  "audio": {
+    "src": ""
+  },
+  "artwork": {
+    "src": "https://i1.ytimg.com/vi/DdO0MyXrBxQ/hqdefault.jpg"
+  },
+  "youtubeId": "DdO0MyXrBxQ",
+  "youtubeUrl": "https://www.youtube.com/watch?v=DdO0MyXrBxQ",
+  "links": {
+    "youtube": "https://www.youtube.com/watch?v=DdO0MyXrBxQ"
+  },
+  "credits": {
+    "writers": [],
+    "producers": []
+  },
+  "createdAt": "2026-09-22T17:45:25+00:00"
+}

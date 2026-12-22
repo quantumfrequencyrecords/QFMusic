@@ -1,0 +1,28 @@
+{
+  "id": "first-rounds-on-me-lyric-video",
+  "title": "First Rounds On Me",
+  "artistId": "buckshot-bourbon",
+  "albumId": "",
+  "releaseType": "single",
+  "releaseDate": "2026-12-17",
+  "genre": "Country",
+  "mood": "",
+  "description": "First Rounds On Me by Buckshot Bourbon, streaming on the Quantum Frequency Records YouTube channel.",
+  "lyrics": "",
+  "audio": {
+    "src": ""
+  },
+  "artwork": {
+    "src": "https://i2.ytimg.com/vi/YoLXg0ouksQ/hqdefault.jpg"
+  },
+  "youtubeId": "YoLXg0ouksQ",
+  "youtubeUrl": "https://www.youtube.com/watch?v=YoLXg0ouksQ",
+  "links": {
+    "youtube": "https://www.youtube.com/watch?v=YoLXg0ouksQ"
+  },
+  "credits": {
+    "writers": [],
+    "producers": []
+  },
+  "createdAt": "2026-12-17T21:25:49+00:00"
+}

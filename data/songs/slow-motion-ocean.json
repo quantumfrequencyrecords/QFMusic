@@ -1,0 +1,28 @@
+{
+  "id": "slow-motion-ocean",
+  "title": "Slow Motion Ocean",
+  "artistId": "moonflower-radio",
+  "albumId": "",
+  "releaseType": "single",
+  "releaseDate": "2026-09-23",
+  "genre": "Psychedelic Indie Rock",
+  "mood": "",
+  "description": "Slow Motion Ocean by Moonflower Radio, streaming on the Quantum Frequency Records YouTube channel.",
+  "lyrics": "",
+  "audio": {
+    "src": ""
+  },
+  "artwork": {
+    "src": "https://i3.ytimg.com/vi/N_DTYLX8rJA/hqdefault.jpg"
+  },
+  "youtubeId": "N_DTYLX8rJA",
+  "youtubeUrl": "https://www.youtube.com/watch?v=N_DTYLX8rJA",
+  "links": {
+    "youtube": "https://www.youtube.com/watch?v=N_DTYLX8rJA"
+  },
+  "credits": {
+    "writers": [],
+    "producers": []
+  },
+  "createdAt": "2026-09-23T03:18:18+00:00"
+}

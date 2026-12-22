@@ -1,0 +1,28 @@
+{
+  "id": "by-the-river-s-side",
+  "title": "By The River’s Side",
+  "artistId": "buckshot-bourbon",
+  "albumId": "",
+  "releaseType": "single",
+  "releaseDate": "2026-10-11",
+  "genre": "Country",
+  "mood": "",
+  "description": "By The River’s Side by Buckshot Bourbon, streaming on the Quantum Frequency Records YouTube channel.",
+  "lyrics": "",
+  "audio": {
+    "src": ""
+  },
+  "artwork": {
+    "src": "https://i3.ytimg.com/vi/vmSSoMog3pI/hqdefault.jpg"
+  },
+  "youtubeId": "vmSSoMog3pI",
+  "youtubeUrl": "https://www.youtube.com/watch?v=vmSSoMog3pI",
+  "links": {
+    "youtube": "https://www.youtube.com/watch?v=vmSSoMog3pI"
+  },
+  "credits": {
+    "writers": [],
+    "producers": []
+  },
+  "createdAt": "2026-10-11T19:17:27+00:00"
+}

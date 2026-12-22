@@ -53,8 +53,114 @@
       "file": "data/albums/cosmic-daydreams.json"
     }
   ],
-  "songs": [],
-  "videos": [],
+  "songs": [
+    {
+      "id": "let-the-good-times-roll",
+      "file": "data/songs/let-the-good-times-roll.json"
+    },
+    {
+      "id": "high-tonight-gone-tomorrow",
+      "file": "data/songs/high-tonight-gone-tomorrow.json"
+    },
+    {
+      "id": "island-time",
+      "file": "data/songs/island-time.json"
+    },
+    {
+      "id": "jesse-cole-and-boone",
+      "file": "data/songs/jesse-cole-and-boone.json"
+    },
+    {
+      "id": "raise-em-high",
+      "file": "data/songs/raise-em-high.json"
+    },
+    {
+      "id": "old-porch-light-fading",
+      "file": "data/songs/old-porch-light-fading.json"
+    },
+    {
+      "id": "by-the-river-s-side",
+      "file": "data/songs/by-the-river-s-side.json"
+    },
+    {
+      "id": "first-rounds-on-me-lyric-video",
+      "file": "data/songs/first-rounds-on-me-lyric-video.json"
+    },
+    {
+      "id": "jack-don-t-sign-lyric-video",
+      "file": "data/songs/jack-don-t-sign-lyric-video.json"
+    },
+    {
+      "id": "the-constellation-motel",
+      "file": "data/songs/the-constellation-motel.json"
+    },
+    {
+      "id": "slow-motion-ocean",
+      "file": "data/songs/slow-motion-ocean.json"
+    },
+    {
+      "id": "the-space-between",
+      "file": "data/songs/the-space-between.json"
+    },
+    {
+      "id": "a-thousand-petals",
+      "file": "data/songs/a-thousand-petals.json"
+    }
+  ],
+  "videos": [
+    {
+      "id": "let-the-good-times-roll-video",
+      "file": "data/videos/let-the-good-times-roll-video.json"
+    },
+    {
+      "id": "high-tonight-gone-tomorrow-video",
+      "file": "data/videos/high-tonight-gone-tomorrow-video.json"
+    },
+    {
+      "id": "island-time-video",
+      "file": "data/videos/island-time-video.json"
+    },
+    {
+      "id": "jesse-cole-and-boone-video",
+      "file": "data/videos/jesse-cole-and-boone-video.json"
+    },
+    {
+      "id": "raise-em-high-video",
+      "file": "data/videos/raise-em-high-video.json"
+    },
+    {
+      "id": "old-porch-light-fading-video",
+      "file": "data/videos/old-porch-light-fading-video.json"
+    },
+    {
+      "id": "by-the-river-s-side-video",
+      "file": "data/videos/by-the-river-s-side-video.json"
+    },
+    {
+      "id": "first-rounds-on-me-lyric-video-video",
+      "file": "data/videos/first-rounds-on-me-lyric-video-video.json"
+    },
+    {
+      "id": "jack-don-t-sign-lyric-video-video",
+      "file": "data/videos/jack-don-t-sign-lyric-video-video.json"
+    },
+    {
+      "id": "the-constellation-motel-video",
+      "file": "data/videos/the-constellation-motel-video.json"
+    },
+    {
+      "id": "slow-motion-ocean-video",
+      "file": "data/videos/slow-motion-ocean-video.json"
+    },
+    {
+      "id": "the-space-between-video",
+      "file": "data/videos/the-space-between-video.json"
+    },
+    {
+      "id": "a-thousand-petals-video",
+      "file": "data/videos/a-thousand-petals-video.json"
+    }
+  ],
   "news": [
     {
       "id": "qfr-goes-live",
