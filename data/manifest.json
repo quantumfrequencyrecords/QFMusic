@@ -169,6 +169,62 @@
     {
       "id": "a-note-from-the-president",
       "file": "data/news/a-note-from-the-president.json"
+    },
+    {
+      "id": "buckshot-bourbon-signs-qfr",
+      "file": "data/news/buckshot-bourbon-signs-qfr.json"
+    },
+    {
+      "id": "buckshot-bourbon-studio-first-single",
+      "file": "data/news/buckshot-bourbon-studio-first-single.json"
+    },
+    {
+      "id": "buckshot-bourbon-let-the-good-times-roll",
+      "file": "data/news/buckshot-bourbon-let-the-good-times-roll.json"
+    },
+    {
+      "id": "buckshot-bourbon-island-time",
+      "file": "data/news/buckshot-bourbon-island-time.json"
+    },
+    {
+      "id": "buckshot-bourbon-by-the-rivers-side",
+      "file": "data/news/buckshot-bourbon-by-the-rivers-side.json"
+    },
+    {
+      "id": "buckshot-bourbon-album-announce",
+      "file": "data/news/buckshot-bourbon-album-announce.json"
+    },
+    {
+      "id": "buckshot-bourbon-title-track-video",
+      "file": "data/news/buckshot-bourbon-title-track-video.json"
+    },
+    {
+      "id": "buckshot-bourbon-jack-dont-sign",
+      "file": "data/news/buckshot-bourbon-jack-dont-sign.json"
+    },
+    {
+      "id": "moonflower-radio-signs-qfr",
+      "file": "data/news/moonflower-radio-signs-qfr.json"
+    },
+    {
+      "id": "moonflower-radio-studio-sessions",
+      "file": "data/news/moonflower-radio-studio-sessions.json"
+    },
+    {
+      "id": "moonflower-radio-constellation-motel",
+      "file": "data/news/moonflower-radio-constellation-motel.json"
+    },
+    {
+      "id": "moonflower-radio-double-release",
+      "file": "data/news/moonflower-radio-double-release.json"
+    },
+    {
+      "id": "moonflower-radio-thousand-petals",
+      "file": "data/news/moonflower-radio-thousand-petals.json"
+    },
+    {
+      "id": "moonflower-radio-cosmic-daydreams-announce",
+      "file": "data/news/moonflower-radio-cosmic-daydreams-announce.json"
     }
   ],
   "gallery": [
@@ -227,6 +283,38 @@
     {
       "id": "eric-heinz",
       "file": "data/gallery/eric-heinz.json"
+    },
+    {
+      "id": "buckshot-live-honky-tonk",
+      "file": "data/gallery/buckshot-live-honky-tonk.json"
+    },
+    {
+      "id": "buckshot-studio-sessions",
+      "file": "data/gallery/buckshot-studio-sessions.json"
+    },
+    {
+      "id": "buckshot-tailgate-golden-hour",
+      "file": "data/gallery/buckshot-tailgate-golden-hour.json"
+    },
+    {
+      "id": "buckshot-backstage-green-room",
+      "file": "data/gallery/buckshot-backstage-green-room.json"
+    },
+    {
+      "id": "moonflower-live-cosmic-stage",
+      "file": "data/gallery/moonflower-live-cosmic-stage.json"
+    },
+    {
+      "id": "moonflower-analog-studio",
+      "file": "data/gallery/moonflower-analog-studio.json"
+    },
+    {
+      "id": "moonflower-boardwalk-dusk",
+      "file": "data/gallery/moonflower-boardwalk-dusk.json"
+    },
+    {
+      "id": "moonflower-tour-van-nights",
+      "file": "data/gallery/moonflower-tour-van-nights.json"
     }
   ],
   "shows": []

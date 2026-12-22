@@ -1,0 +1,10 @@
+{
+  "id": "moonflower-analog-studio",
+  "title": "Analog Sessions",
+  "category": "Behind The Scenes",
+  "artistId": "moonflower-radio",
+  "image": {
+    "src": "assets/images/gallery/moonflower-analog-studio.svg",
+    "alt": "Analog Sessions"
+  }
+}

@@ -1,10 +1,10 @@
 import {
   loadData, saveDraft, slugify, esc, asset, formatDate,
   safeExternalUrl, recordImage, pageHero, emptyState, showToast
-} from './core.js?v=20261222d';
+} from './core.js?v=20261222e';
 
 const app = document.getElementById('app');
-const allowedViews = ['profile','news','music','videos','shows','members','gallery','merch'];
+const allowedViews = ['profile','news','music','videos','members','gallery','merch'];
 const socialLabels = {
   instagram:'Instagram', facebook:'Facebook', youtube:'YouTube',
   tiktok:'TikTok', spotify:'Spotify', appleMusic:'Apple Music',
@@ -275,7 +275,7 @@ function artistRosterCard(artist) {
     .sort((a,b)=>(b.releaseDate||'').localeCompare(a.releaseDate||''))[0];
   return `
     <article class="qf-artist-banner" data-qf-artist-card data-search="${esc(search)}" data-genres="${esc(genres.join('|'))}">
-      ${banner ? `<img class="qf-artist-banner-image" src="${esc(asset(banner))}" alt="" loading="lazy">` : ''}
+      ${logo ? `<img class="qf-artist-card-logo-bg" src="${esc(asset(logo))}" alt="" loading="lazy">` : ''}
       <div class="qf-artist-banner-veil"></div>
       <div class="qf-artist-banner-inner">
         <div class="qf-artist-banner-copy">
@@ -288,9 +288,6 @@ function artistRosterCard(artist) {
             <a class="btn primary qf-explore-button" href="#/artist/${encodeURIComponent(artist.id)}/profile">Explore ↗</a>
             ${firstSong?`<button class="btn" type="button" data-action="play-song" data-id="${esc(firstSong.id)}">Listen Now ▶</button>`:''}
           </div>
-        </div>
-        <div class="qf-artist-banner-brand">
-          ${logo ? `<img src="${esc(asset(logo))}" alt="${esc(artist.name)} logo" loading="lazy">` : `<span>${esc(artist.name || 'QFR')}</span>`}
         </div>
       </div>
     </article>`;
@@ -544,7 +541,6 @@ function renderArtistProfile(state, id, view = 'profile') {
   else if (view === 'news') content = renderNewsView(news);
   else if (view === 'music') content = renderMusicView(albums,songs);
   else if (view === 'videos') content = renderVideosView(videos, artist);
-  else if (view === 'shows') content = renderShowsView(shows);
   else if (view === 'members') content = renderMembersView(artist,members);
   else if (view === 'gallery') content = renderGalleryView(gallery);
   else content = renderMerchView(artist);

@@ -1,0 +1,10 @@
+{
+  "id": "buckshot-tailgate-golden-hour",
+  "title": "Golden Hour Tailgate",
+  "category": "The Band",
+  "artistId": "buckshot-bourbon",
+  "image": {
+    "src": "assets/images/gallery/buckshot-tailgate-golden-hour.svg",
+    "alt": "Golden Hour Tailgate"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "buckshot-studio-sessions",
+  "title": "In The Studio",
+  "category": "Behind The Scenes",
+  "artistId": "buckshot-bourbon",
+  "image": {
+    "src": "assets/images/gallery/buckshot-studio-sessions.svg",
+    "alt": "In The Studio"
+  }
+}

@@ -165,3 +165,13 @@
 .qf-playlist-bar { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between; padding:1rem 1.1rem; }
 .qf-playlist-bar strong { display:block; font-size:1.05rem; margin-top:.2rem; }
 .qf-playlist-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+
+/* Square artist cards: logo as faded background, info overlaid */
+.qf-artist-banner-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr)); gap:1.25rem; }
+.qf-artist-banner { aspect-ratio:1/1; min-height:0; border-radius:16px; }
+.qf-artist-card-logo-bg { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:contain; padding:9%; box-sizing:border-box; opacity:.3; transition:transform .55s ease,opacity .3s ease; }
+.qf-artist-banner:hover .qf-artist-card-logo-bg { transform:scale(1.04); opacity:.42; }
+.qf-artist-banner-veil { background:linear-gradient(0deg,rgba(3,7,11,.94) 0%,rgba(3,7,11,.62) 46%,rgba(3,7,11,.18) 78%); }
+.qf-artist-banner-inner { min-height:0; height:100%; display:flex; align-items:flex-end; padding:1.6rem; box-sizing:border-box; }
+.qf-artist-banner-copy h2 { font-size:clamp(2rem,4vw,3.2rem); }
+.qf-artist-description { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }

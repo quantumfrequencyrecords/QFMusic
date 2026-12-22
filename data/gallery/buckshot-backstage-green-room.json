@@ -1,0 +1,10 @@
+{
+  "id": "buckshot-backstage-green-room",
+  "title": "Backstage Before The Show",
+  "category": "Behind The Scenes",
+  "artistId": "buckshot-bourbon",
+  "image": {
+    "src": "assets/images/gallery/buckshot-backstage-green-room.svg",
+    "alt": "Backstage Before The Show"
+  }
+}
