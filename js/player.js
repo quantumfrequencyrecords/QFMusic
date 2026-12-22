@@ -1,105 +1,180 @@
-import {asset, esc, showToast} from './core.js';
+import {asset, showToast} from './core.js';
 
-let audioElement;
-let videoElement;
-let videoFrame;
-let videoPanel;
-let dock;
+// Bottom pinned audio-style player. YouTube songs play through the YouTube
+// IFrame API with a small video window in the bar (toggleable); direct audio
+// files use a native <audio> element behind the same controls. The bar stays
+// pinned across navigation; minimize to a pill, unpin to a floating card,
+// or close it.
 
-function isYoutube(value = '') {
-  const text = String(value);
-  return /youtu\.be\/|youtube\.com\/(watch|embed|shorts)/i.test(text);
-}
+let root, bar, audioEl, ytWrap, ytPlayer = null, ytReady = false, ytPending = null;
+let mode = 'none', seeking = false;
 
-function youtubeEmbed(value = '', id = '') {
-  if (id) return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+function youtubeIdFrom(value = '', id = '') {
+  if (id) return id;
   try {
     const url = new URL(value);
-    let videoId = url.searchParams.get('v');
-    if (!videoId && url.hostname.includes('youtu.be')) videoId = url.pathname.slice(1);
-    if (!videoId && url.pathname.includes('/embed/')) videoId = url.pathname.split('/embed/')[1];
-    if (!videoId && url.pathname.includes('/shorts/')) videoId = url.pathname.split('/shorts/')[1];
-    return videoId ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId.split(/[?&/]/)[0])}?autoplay=1&rel=0` : '';
+    return url.searchParams.get('v') || (url.hostname.includes('youtu.be') ? url.pathname.slice(1) : '');
   } catch { return ''; }
 }
+function fmt(sec) {
+  if (!Number.isFinite(sec) || sec < 0) return '0:00';
+  return `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+}
+function $(sel) { return root.querySelector(sel); }
 
-export function initPlayer(root) {
+function loadYtApi() {
+  if (window.YT?.Player) { ytReady = true; return; }
+  if (document.querySelector('script[src*="youtube.com/iframe_api"]')) return;
+  const prev = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = () => {
+    ytReady = true; prev?.();
+    if (ytPending) { const p = ytPending; ytPending = null; startYoutube(p); }
+  };
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head?.append(tag);
+}
+
+export function initPlayer(el) {
+  root = el;
   root.innerHTML = `
-    <aside class="player-dock" id="playerDock" hidden aria-label="Persistent music player">
-      <img class="player-cover" id="playerCover" src="assets/qfr-mark.svg" alt="">
-      <div class="player-meta"><span class="tiny" id="playerStatus">NOW PLAYING</span><strong id="playerTitle">—</strong><span id="playerArtist">—</span></div>
-      <audio id="qfrAudio" controls preload="metadata"></audio>
-      <button class="player-close" type="button" data-player-action="hide-audio" aria-label="Hide player">×</button>
-    </aside>
-    <aside class="video-player-panel" id="videoPlayerPanel" hidden aria-label="Persistent video player">
-      <div class="video-panel-top"><span id="videoPlayerTitle">Now Playing</span><button class="player-close" type="button" data-player-action="hide-video" aria-label="Hide video">×</button></div>
-      <video id="qfrVideo" controls playsinline preload="metadata" hidden></video>
-      <iframe id="qfrVideoFrame" title="QFR video player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen hidden></iframe>
-    </aside>`;
-  dock = root.querySelector('#playerDock');
-  audioElement = root.querySelector('#qfrAudio');
-  videoElement = root.querySelector('#qfrVideo');
-  videoFrame = root.querySelector('#qfrVideoFrame');
-  videoPanel = root.querySelector('#videoPlayerPanel');
-
-  root.addEventListener('click', event => {
-    const button = event.target.closest('[data-player-action]');
-    if (!button) return;
-    if (button.dataset.playerAction === 'hide-audio') dock.hidden = true;
-    if (button.dataset.playerAction === 'hide-video') videoPanel.hidden = true;
+  <aside id="qfrPlayer" class="qfr-player pinned" hidden aria-label="Music player">
+    <div class="qfr-player-video" id="qfrPlayerVideo" hidden><div id="qfrYtMount"></div></div>
+    <img class="qfr-player-cover" id="qfrPlayerCover" src="assets/qfr-mark.svg" alt="">
+    <div class="qfr-player-meta">
+      <span class="tiny">NOW PLAYING</span>
+      <strong id="qfrPlayerTitle">—</strong>
+      <span id="qfrPlayerArtist">—</span>
+    </div>
+    <div class="qfr-player-controls">
+      <button type="button" class="qfr-play-btn" id="qfrPlayBtn" aria-label="Play or pause">▶</button>
+      <span class="qfr-time" id="qfrTimeCur">0:00</span>
+      <input type="range" id="qfrSeek" min="0" max="1000" value="0" aria-label="Seek">
+      <span class="qfr-time" id="qfrTimeDur">0:00</span>
+      <input type="range" id="qfrVol" min="0" max="100" value="90" aria-label="Volume">
+    </div>
+    <div class="qfr-player-tools">
+      <button type="button" id="qfrVideoBtn" title="Show or hide video" aria-label="Show or hide video">▣</button>
+      <button type="button" id="qfrPinBtn" title="Unpin player" aria-label="Pin or unpin player">📌</button>
+      <button type="button" id="qfrMinBtn" title="Minimize player" aria-label="Minimize player">—</button>
+      <button type="button" id="qfrCloseBtn" title="Close player" aria-label="Close player">×</button>
+    </div>
+    <audio id="qfrAudio" preload="metadata" hidden></audio>
+  </aside>
+  <button type="button" id="qfrPlayerPill" class="qfr-player-pill" hidden aria-label="Expand player">▶ <span id="qfrPillTitle">Player</span></button>`;
+  bar = $('#qfrPlayer'); audioEl = $('#qfrAudio'); ytWrap = $('#qfrPlayerVideo');
+  loadYtApi();
+  $('#qfrPlayBtn').addEventListener('click', togglePlay);
+  $('#qfrCloseBtn').addEventListener('click', () => {
+    stopAll(); bar.hidden = true; $('#qfrPlayerPill').hidden = true;
+    document.body.classList.remove('qfr-player-open');
   });
-  audioElement.addEventListener('error', () => showToast('This audio file could not be loaded. Check the song JSON audio path.'));
-  videoElement.addEventListener('error', () => showToast('This video file could not be loaded. Check the video JSON media path.'));
+  $('#qfrMinBtn').addEventListener('click', () => { bar.hidden = true; $('#qfrPlayerPill').hidden = false; });
+  $('#qfrPlayerPill').addEventListener('click', () => { bar.hidden = false; $('#qfrPlayerPill').hidden = true; });
+  $('#qfrPinBtn').addEventListener('click', () => {
+    const pinned = bar.classList.toggle('pinned');
+    bar.classList.toggle('unpinned', !pinned);
+    $('#qfrPinBtn').title = pinned ? 'Unpin player' : 'Pin player to bottom';
+    $('#qfrPinBtn').style.opacity = pinned ? '1' : '.45';
+  });
+  $('#qfrVideoBtn').addEventListener('click', () => { ytWrap.hidden = !ytWrap.hidden; });
+  const seek = $('#qfrSeek');
+  seek.addEventListener('input', () => { seeking = true; $('#qfrTimeCur').textContent = fmt(duration() * seek.value / 1000); });
+  seek.addEventListener('change', () => { seekTo(duration() * seek.value / 1000); seeking = false; });
+  $('#qfrVol').addEventListener('input', e => setVolume(Number(e.target.value)));
+  audioEl.addEventListener('play', () => setPlayIcon(true));
+  audioEl.addEventListener('pause', () => setPlayIcon(false));
+  audioEl.addEventListener('ended', () => setPlayIcon(false));
+  setInterval(tick, 500);
+}
+
+function duration() {
+  if (mode === 'youtube' && ytPlayer?.getDuration) return ytPlayer.getDuration() || 0;
+  if (mode === 'audio') return audioEl.duration || 0;
+  return 0;
+}
+function currentTime() {
+  if (mode === 'youtube' && ytPlayer?.getCurrentTime) return ytPlayer.getCurrentTime() || 0;
+  if (mode === 'audio') return audioEl.currentTime || 0;
+  return 0;
+}
+function tick() {
+  if (!bar || bar.hidden) return;
+  const d = duration(), c = currentTime();
+  if (!seeking && d > 0) $('#qfrSeek').value = Math.round(c / d * 1000);
+  $('#qfrTimeCur').textContent = fmt(c);
+  $('#qfrTimeDur').textContent = fmt(d);
+}
+function setPlayIcon(playing) { const b = $('#qfrPlayBtn'); if (b) b.textContent = playing ? '❚❚' : '▶'; }
+function isPlaying() {
+  if (mode === 'youtube' && ytPlayer?.getPlayerState) return ytPlayer.getPlayerState() === 1;
+  if (mode === 'audio') return !audioEl.paused;
+  return false;
+}
+function togglePlay() {
+  if (mode === 'youtube' && ytPlayer) { isPlaying() ? ytPlayer.pauseVideo() : ytPlayer.playVideo(); }
+  else if (mode === 'audio') { audioEl.paused ? audioEl.play().catch(() => {}) : audioEl.pause(); }
+}
+function seekTo(sec) {
+  if (mode === 'youtube' && ytPlayer?.seekTo) ytPlayer.seekTo(sec, true);
+  else if (mode === 'audio') audioEl.currentTime = sec;
+}
+function setVolume(v) {
+  if (ytPlayer?.setVolume) ytPlayer.setVolume(v);
+  audioEl.volume = v / 100;
+}
+function stopAll() {
+  if (ytPlayer?.pauseVideo) ytPlayer.pauseVideo();
+  audioEl.pause(); setPlayIcon(false);
+}
+function showBar(title, artistName, cover) {
+  bar.hidden = false;
+  $('#qfrPlayerPill').hidden = true;
+  document.body.classList.add('qfr-player-open');
+  $('#qfrPlayerTitle').textContent = title;
+  $('#qfrPlayerArtist').textContent = artistName;
+  $('#qfrPillTitle').textContent = title;
+  $('#qfrPlayerCover').src = cover ? asset(cover) : 'assets/qfr-mark.svg';
+  $('#qfrSeek').value = 0;
+}
+function startYoutube(videoId) {
+  mode = 'youtube';
+  audioEl.pause();
+  ytWrap.hidden = false;
+  if (!ytReady || !window.YT?.Player) { ytPending = videoId; loadYtApi(); return; }
+  if (ytPlayer?.loadVideoById) { ytPlayer.loadVideoById(videoId); return; }
+  ytPlayer = new window.YT.Player('qfrYtMount', {
+    videoId,
+    playerVars: {autoplay: 1, rel: 0, playsinline: 1},
+    events: {
+      onReady: e => { e.target.setVolume(Number($('#qfrVol').value)); e.target.playVideo(); },
+      onStateChange: e => setPlayIcon(e.data === 1),
+    },
+  });
 }
 
 export function playSong(song, artist) {
-  if (song?.youtubeId || isYoutube(song?.youtubeUrl || '')) {
-    playVideo({title: song.title, youtubeId: song.youtubeId || '', youtubeUrl: song.youtubeUrl || ''});
-    return;
-  }
+  const title = song?.title || 'Untitled song';
+  const artistName = artist?.name || song?.artistName || 'Quantum Frequency Records';
+  const cover = song?.artwork?.src || artist?.image?.src || '';
+  const vid = youtubeIdFrom(song?.youtubeUrl || '', song?.youtubeId || '');
+  if (vid) { showBar(title, artistName, cover); startYoutube(vid); return; }
   const source = song?.audio?.src || song?.audioUrl || '';
-  if (!source) {
-    showToast('This song is in the catalog, but an audio file has not been attached yet.');
-    return;
-  }
+  if (!source) { showToast('This song is in the catalog, but no audio has been attached yet.'); return; }
+  mode = 'audio';
+  if (ytPlayer?.pauseVideo) ytPlayer.pauseVideo();
+  ytWrap.hidden = true;
+  showBar(title, artistName, cover);
   const url = asset(source);
-  if (videoElement) videoElement.pause();
-  if (videoFrame) videoFrame.src = 'about:blank';
-  if (videoPanel) videoPanel.hidden = true;
-  if (audioElement.src !== url) audioElement.src = url;
-  const title = song.title || 'Untitled song';
-  const artistName = artist?.name || song.artistName || 'Quantum Frequency Records';
-  document.getElementById('playerTitle').textContent = title;
-  document.getElementById('playerArtist').textContent = artistName;
-  document.getElementById('playerStatus').textContent = 'NOW PLAYING';
-  const cover = song.artwork?.src || artist?.image?.src || '';
-  document.getElementById('playerCover').src = cover ? asset(cover) : 'assets/qfr-mark.svg';
-  dock.hidden = false;
-  audioElement.play().catch(() => showToast('Press play in the player to begin listening.'));
+  if (audioEl.src !== url) audioEl.src = url;
+  audioEl.volume = Number($('#qfrVol').value) / 100;
+  audioEl.play().catch(() => showToast('Press play in the player to begin listening.'));
 }
 
 export function playVideo(video) {
-  const source = video?.videoSrc || video?.url || video?.youtubeUrl || '';
-  const youtube = video?.youtubeId || isYoutube(source);
-  if (!source && !video?.youtubeId) {
-    showToast('This video is listed, but its video URL or file has not been added yet.');
-    return;
-  }
-  audioElement?.pause();
-  videoPanel.hidden = false;
-  document.getElementById('videoPlayerTitle').textContent = video?.title || 'QFR Video';
-  if (youtube) {
-    videoElement.pause();
-    videoElement.removeAttribute('src');
-    videoElement.hidden = true;
-    videoFrame.hidden = false;
-    videoFrame.src = youtubeEmbed(source, video?.youtubeId || '');
-  } else {
-    videoFrame.src = 'about:blank';
-    videoFrame.hidden = true;
-    videoElement.hidden = false;
-    const url = asset(source);
-    if (videoElement.src !== url) videoElement.src = url;
-    videoElement.play().catch(() => showToast('Press play in the video player to begin watching.'));
-  }
+  const vid = youtubeIdFrom(video?.youtubeUrl || video?.url || video?.videoSrc || '', video?.youtubeId || '');
+  if (vid) { showBar(video?.title || 'Video', 'Quantum Frequency Records', video?.thumbnail?.src || ''); startYoutube(vid); return; }
+  const source = video?.videoSrc || video?.url || '';
+  if (!source) { showToast('This video is listed, but its URL has not been added yet.'); return; }
+  playSong({title: video?.title, audio: {src: source}, artwork: video?.thumbnail}, null);
 }

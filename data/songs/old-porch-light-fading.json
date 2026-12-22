@@ -8,7 +8,7 @@
   "genre": "Country",
   "mood": "",
   "description": "Old Porch Light Fading by Buckshot Bourbon, streaming on the Quantum Frequency Records YouTube channel.",
-  "lyrics": "",
+  "lyrics": "Verse 1\nGravel popped under busted tires\nFirst time I’ve been down Miller Road in years\nSame rusted barn gate leanin’ sideways\nSame stray dog chasin’ my rearview mirror\nYour daddy’s Chevy still sunk in the backyard\nLike it stalled out and just took root\nPorch swing creaks on an empty chain\nWhere we learned every way to tell the truth\n\nChorus\nAnd that old porch light fading\nStill hums like a firefly in the rain\nThis whole town’s stuck in the photograph\nExcept you, you just walked out the frame\nScreen door still slams at your mama’s place\nJukebox still drowns out the football game\nYeah, everything’s the same, unchanging\nLike that old porch light fading\n\nVerse 2\nI pass the diner with the crooked letters\nWhere we carved our names in the corner booth\nYour laugh used to skip across the tile\nLike a stone on a July creek, wild and loose\nNow your brother’s pumping gas where you kissed me\nLeaning on pump number three, eyes closed tight\nHe says you’ve got two kids and a mortgage now\nDoesn’t ask me where I sleep tonight\n\nChorus\n‘Cause that old porch light fading\nStill hums like a firefly in the rain\nThis whole town’s stuck in the photograph\nExcept you, you just walked out the frame\nStill put on a show every Fourth of July\nThe fireworks keep on lightin’ up the sky \nGuess we all had to go on changing\nBut that old porch light’s fading, but I stayed",
   "audio": {
     "src": ""
   },
@@ -24,5 +24,6 @@
     "writers": [],
     "producers": []
   },
-  "createdAt": "2026-10-06T20:20:06+00:00"
+  "createdAt": "2026-10-06T20:20:06+00:00",
+  "durationSec": 165
 }
