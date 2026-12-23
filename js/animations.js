@@ -1,6 +1,6 @@
 // QFR motion layer: hero waveform, scroll reveals, parallax, cursor glow,
 // counters, drag rails. All effects respect prefers-reduced-motion.
-const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const reduced = false; // owner wants motion on
 let observer = null, waveRaf = null, mouseX = 0.5, mouseY = 0.5;
 
 export function initAnimations() {
@@ -8,11 +8,11 @@ export function initAnimations() {
   // Film grain + cursor glow overlays (once)
   if (!document.querySelector('.qfr-grain')) {
     const grain = document.createElement('div'); grain.className = 'qfr-grain'; grain.setAttribute('aria-hidden','true');
-    document.body.append(grain);
+    document.body.append?.(grain);
   }
   if (!document.querySelector('.qfr-cursor-glow') && window.matchMedia('(pointer:fine)').matches) {
     const glow = document.createElement('div'); glow.className = 'qfr-cursor-glow'; glow.setAttribute('aria-hidden','true');
-    document.body.append(glow);
+    document.body.append?.(glow);
     window.addEventListener('pointermove', e => {
       glow.style.transform = `translate(${e.clientX - 260}px, ${e.clientY - 260}px)`;
       mouseX = e.clientX / window.innerWidth; mouseY = e.clientY / window.innerHeight;
@@ -46,6 +46,7 @@ export function refreshAnimations() {
     .forEach(el => { el.classList.add('reveal'); observer.observe(el); });
   startHeroWave();
   animateCounters();
+  setTimeout(()=>document.querySelectorAll('.reveal:not(.revealed)').forEach(el=>{const r=el.getBoundingClientRect(); if(r.top<window.innerHeight) el.classList.add('revealed');}),900);
   enableDragRails();
 }
 

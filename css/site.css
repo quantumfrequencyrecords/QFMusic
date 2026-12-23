@@ -581,3 +581,13 @@ body.qfr-playing .qfr-eq i:nth-child(4){animation-delay:.07s} body.qfr-playing .
 .qfr-player { grid-template-columns:auto auto 52px minmax(130px,240px) minmax(200px,1fr) auto; }
 .qfr-player.unpinned { grid-template-columns:auto 44px minmax(110px,1fr) auto; }
 @media (max-width:760px){ .qfr-player{grid-template-columns:auto 44px minmax(100px,1fr) auto} .qfr-eq{display:none} }
+
+/* Fixes: newest rail gaps, ticker always moves */
+.newest-rail { grid-auto-columns:minmax(280px,340px); gap:1.25rem; padding:.4rem .2rem 1rem; }
+.newest-rail .content-card { min-width:0; }
+@media (prefers-reduced-motion: reduce){
+  .logo-marquee-track{animation:qfr-marquee 18s linear infinite}
+  .reveal{opacity:0;transform:translateY(22px)}
+  .reveal.revealed{opacity:1;transform:none}
+}
+.hero-family strong { color:#e6c8ff; }

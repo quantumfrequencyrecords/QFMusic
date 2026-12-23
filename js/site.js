@@ -1,6 +1,6 @@
-import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261222h';
-import {initPlayer, playSong, playVideo} from './player.js?v=20261222h';
-import {initAnimations, refreshAnimations} from './animations.js?v=20261222h';
+import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261222i';
+import {initPlayer, playSong, playVideo} from './player.js?v=20261222i';
+import {initAnimations, refreshAnimations} from './animations.js?v=20261222i';
 
 let state;
 let trendPeriod = 'weekly';
@@ -239,9 +239,10 @@ function renderHome() {
           ${featuredSong ? `<button class="btn" type="button" data-action="play-song" data-id="${esc(featuredSong.id)}">▶ Play Latest Single</button>` : ''}
         </div>
         <div class="hero-stats">
-          <span><strong data-count-to="${artists.length}">0</strong> Signed Artists</span>
-          <span><strong data-count-to="${songs.length}">0</strong> Songs</span>
-          <span><strong data-count-to="${videos.length}">0</strong> Videos</span>
+          <span><strong data-count-to="${artists.length}">${artists.length}</strong> Signed Artists</span>
+          <span><strong data-count-to="${songs.length}">${songs.length}</strong> Songs</span>
+          <span><strong data-count-to="${videos.length}">${videos.length}</strong> Videos</span>
+          <span class="hero-family"><strong>1</strong> QFR Family</span>
         </div>
       </div>
     </section>`;
