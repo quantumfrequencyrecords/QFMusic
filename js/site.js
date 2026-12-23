@@ -1,5 +1,5 @@
-import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261222f';
-import {initPlayer, playSong, playVideo} from './player.js?v=20261222f';
+import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261222g';
+import {initPlayer, playSong, playVideo} from './player.js?v=20261222g';
 
 let state;
 let trendPeriod = 'weekly';
@@ -296,7 +296,7 @@ function renderHome() {
   const rosterSection = artists.length ? `
     <section class="section"><div class="wrap">
       <div class="section-heading"><div><span class="kicker">THE ROSTER</span><h2>${esc(home.featuredArtistsTitle || 'The Artists')}</h2><p>${esc(home.featuredArtistsText || '')}</p></div><a class="text-link" href="#/artists">View all artists ↗</a></div>
-      <div class="home-artist-banners">${artists.map(artist=>`<a class="home-artist-banner" href="${routeFor('artists',artist.id)}" aria-label="${esc(artist.name)}"><span class="home-artist-banner-art">${imageTag(artist.banner?.src || recordImage(artist),artist.name)}</span><span class="home-artist-genres">${esc((artist.genres||[]).join(' · ') || 'QFR ARTIST')}</span></a>`).join('')}</div>
+      <div class="home-artist-banners">${artists.map(artist=>`<a class="home-artist-banner" href="${routeFor('artists',artist.id)}" aria-label="${esc(artist.name)}"><span class="home-artist-banner-art">${imageTag(artist.banner?.src || recordImage(artist),artist.name)}</span><span class="home-artist-genres">${esc((artist.genres||[]).slice(0,3).join(' · ') || 'QFR ARTIST')}</span></a>`).join('')}</div>
     </div></section>` : '';
 
   const newsSection = news.length ? `
@@ -315,10 +315,11 @@ function renderHome() {
   const watchSection = `
     <section class="section"><div class="wrap">
       <div class="section-heading"><div><span class="kicker">FRESH OFF THE FREQUENCY</span><h2>Newest At QFR</h2></div></div>
-      <div class="card-grid newest-grid">
+      <div class="release-rail newest-rail">
         ${newestArtist?newestCard('NEWEST SIGNED ARTIST',newestArtist.name,(newestArtist.genres||[]).join(' · '),newestArtist.logo?.src||newestArtist.banner?.src,routeFor('artists',newestArtist.id),'Meet the artist',newestArtist.signedDate):''}
         ${newestSong?newestCard('NEWEST SONG RELEASE',newestSong.title,artistFor(newestSong.artistId)?.name||'',recordImage(newestSong),routeFor('songs',newestSong.id),'Listen now',newestSong.releaseDate):''}
         ${newestVideo?newestCard('NEWEST VIDEO PUBLISHED',newestVideo.title,artistFor(newestVideo.artistId)?.name||'',recordImage(newestVideo),routeFor('videos',newestVideo.id),'Watch now',newestVideo.releaseDate):''}
+        ${newestCard('NEWEST ALBUM','Coming Soon','The first QFR album is on its way','assets/qfr-mark.svg','#/music','Browse the catalog','')}
       </div>
     </div></section>`;
 
@@ -353,7 +354,7 @@ function renderHome() {
     </div></section>
     ${platforms ? `<section class="section compact streaming-row"><div class="wrap"><span class="kicker">${esc(streaming.title || 'Listen Everywhere')}</span><p class="muted">${esc(streaming.text || '')}</p><div class="platform-row">${platforms}</div></div></section>` : ''}`;
 
-  return [logoMarquee, hero, featuredSection, releasesSection, trendingSection, rosterSection, watchSection, storeSection, announcementsSection].filter(Boolean).join(waveSeparator());
+  return [logoMarquee, hero, announcementsSection, watchSection, rosterSection, storeSection].filter(Boolean).join(waveSeparator());
 }
 
 function renderArtists() {

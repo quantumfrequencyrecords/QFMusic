@@ -1,7 +1,7 @@
 import {
   loadData, saveDraft, slugify, esc, asset, formatDate,
   safeExternalUrl, recordImage, pageHero, emptyState, showToast
-} from './core.js?v=20261222f';
+} from './core.js?v=20261222g';
 
 const app = document.getElementById('app');
 const allowedViews = ['profile','news','music','videos','members','gallery','merch'];

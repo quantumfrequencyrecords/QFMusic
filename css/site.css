@@ -532,3 +532,12 @@ body.qfr-player-open { padding-bottom: 104px; }
 .gallery-tree-group > h2 { font-size:2rem; margin-bottom:1rem; }
 .gallery-tree-cat { margin:1.6rem 0 2rem; padding-left:1rem; border-left:2px solid rgba(46,230,214,.35); }
 .gallery-tree-cat > h3 { letter-spacing:.14em; text-transform:uppercase; color:#bffcf4; margin-bottom:.9rem; }
+
+/* Artist logo ticker with double-line separators (this section only) */
+.logo-marquee { border-top:4px solid rgba(46,230,214,.55); border-bottom:4px solid rgba(46,230,214,.55); position:relative; }
+.logo-marquee::before, .logo-marquee::after { content:""; position:absolute; left:0; right:0; height:1px; background:rgba(46,230,214,.55); }
+.logo-marquee::before { top:3px; }
+.logo-marquee::after { bottom:3px; }
+.logo-marquee-track { animation-duration:18s; }
+.newest-rail .content-card { min-width:min(340px,85vw); }
+.logo-marquee:active .logo-marquee-track, .logo-marquee:focus-within .logo-marquee-track { animation-play-state:paused; }
