@@ -1,6 +1,6 @@
-import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261223a';
-import {initPlayer, playSong, playVideo} from './player.js?v=20261223a';
-import {initAnimations, refreshAnimations, startTicker} from './animations.js?v=20261223a';
+import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261223b';
+import {initPlayer, playSong, playVideo} from './player.js?v=20261223b';
+import {initAnimations, refreshAnimations, startTicker} from './animations.js?v=20261223b';
 
 let state;
 let trendPeriod = 'weekly';
@@ -361,7 +361,7 @@ function renderHome() {
     </div></section>
     ${platforms ? `<section class="section compact streaming-row"><div class="wrap"><span class="kicker">${esc(streaming.title || 'Listen Everywhere')}</span><p class="muted">${esc(streaming.text || '')}</p><div class="platform-row">${platforms}</div></div></section>` : ''}`;
 
-  return [logoMarquee, hero, announcementsSection, watchSection, rosterSection, storeSection].filter(Boolean).join(waveSeparator());
+  return logoMarquee + hero + [announcementsSection, watchSection, rosterSection, storeSection].filter(Boolean).map(x=>waveSeparator()+x).join('');
 }
 
 function renderArtists() {
@@ -436,6 +436,40 @@ function renderAlbumDetail(id) {
     ${tracks.length?`<div class="admin-record-list">${tracks.map(song=>songRow(song)).join('')}</div>`:emptyState('Tracklist coming soon.',true)}
     </div></section>`;
 }
+
+function openSongModal(id){
+  const song=getRecord(state,'songs',id); if(!song) return;
+  const artist=artistFor(song.artistId);
+  const album=(state.albums||[]).find(a=>a.id===song.albumId)||(state.albums||[]).find(a=>(a.trackIds||[]).includes(song.id))||(state.albums||[]).find(a=>a.artistId===song.artistId);
+  const art=recordImage(song)||recordImage(artist);
+  const dur=song.durationSec?`${Math.floor(song.durationSec/60)}:${String(song.durationSec%60).padStart(2,'0')}`:'—';
+  closeSongModal();
+  const el=document.createElement('div');
+  el.className='song-modal-backdrop'; el.id='songModal';
+  el.innerHTML=`<div class="song-modal" role="dialog" aria-modal="true" aria-label="${esc(song.title)} details">
+    <div class="song-modal-bg" style="background-image:url('${esc(asset(art||''))}')"></div>
+    <button type="button" class="song-modal-close" aria-label="Close">✕</button>
+    <div class="song-modal-scroll">
+      <p class="song-modal-field"><span>Name:</span> ${esc(song.title)}</p>
+      <p class="song-modal-field"><span>Artist:</span> ${esc(artist?.name||'Quantum Frequency Records')}</p>
+      <p class="song-modal-field"><span>Album:</span> ${esc(album?album.title.replace(' (Coming Soon)',''):'Single')}</p>
+      <p class="song-modal-field"><span>Duration:</span> ${dur}</p>
+      <div class="hero-actions"><button class="btn primary" type="button" data-action="play-song" data-id="${esc(song.id)}">▶ Play</button></div>
+      <h3 class="song-modal-lyrics-title">Full Lyrics:</h3>
+      <p class="song-modal-lyrics">${esc(song.lyrics||'Lyrics coming soon.')}</p>
+    </div></div>`;
+  document.body.appendChild(el);
+  document.body.classList.add('modal-open');
+  el.addEventListener('click',e=>{ if(e.target===el||e.target.closest('.song-modal-close')) closeSongModal(); });
+  el.querySelector('.song-modal-close')?.focus();
+}
+function closeSongModal(){ document.getElementById('songModal')?.remove(); document.body.classList.remove('modal-open'); }
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#/song/"]');
+  if(a){ e.preventDefault(); openSongModal(decodeURIComponent(a.getAttribute('href').slice(7))); }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSongModal(); });
+
 function renderMusic() {
   const copy=pageCopy('music','Music','');
   const albums=state.records.albums||[];
