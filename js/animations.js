@@ -33,7 +33,7 @@ export function refreshAnimations() {
   if (app) { app.classList.remove('page-enter'); void app.offsetWidth; app.classList.add('page-enter'); }
   // Scroll reveals
   observer?.disconnect();
-  if (!('IntersectionObserver' in window)) { document.querySelectorAll('#app .section,#app .content-card').forEach(el=>el.classList.add('revealed')); startHeroWave(); animateCounters(); enableDragRails(); return; }
+  if (!('IntersectionObserver' in window)) { document.querySelectorAll('#app .section,#app .content-card').forEach(el=>el.classList.add('revealed')); animateCounters(); enableDragRails(); return; }
   observer = new IntersectionObserver(entries => {
     entries.forEach((entry, i) => {
       if (entry.isIntersecting) {
@@ -45,7 +45,6 @@ export function refreshAnimations() {
   }, {threshold: 0.12});
   document.querySelectorAll('#app .section, #app .content-card, #app .home-artist-banner, #app .news-row')
     .forEach(el => { el.classList.add('reveal'); observer.observe(el); });
-  startHeroWave();
   animateCounters();
   setTimeout(()=>document.querySelectorAll('.reveal:not(.revealed)').forEach(el=>{const r=el.getBoundingClientRect(); if(r.top<window.innerHeight) el.classList.add('revealed');}),900);
   enableDragRails();
@@ -120,4 +119,28 @@ function enableDragRails() {
     ['pointerup','pointercancel','pointerleave'].forEach(ev => rail.addEventListener(ev, () => { down = false; }));
     rail.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   });
+}
+
+// JS-driven logo ticker (CSS animation proved unreliable on iOS Safari)
+export function startTicker() {
+  const track = document.querySelector('.logo-marquee-track');
+  if (!track || track.dataset.tickerRunning) return;
+  track.dataset.tickerRunning = '1';
+  track.style.animation = 'none';
+  let x = 0, paused = false, last = performance.now();
+  const wrap = track.parentElement;
+  ['pointerenter','touchstart'].forEach(ev => wrap.addEventListener(ev, () => { paused = true; }, {passive:true}));
+  ['pointerleave','touchend','touchcancel'].forEach(ev => wrap.addEventListener(ev, () => { paused = false; last = performance.now(); }, {passive:true}));
+  const step = now => {
+    if (!document.body.contains(track)) return;
+    const dt = Math.min(now - last, 50); last = now;
+    if (!paused) {
+      x -= dt * 0.055; // ~55px/sec right-to-left
+      const half = track.scrollWidth / 2;
+      if (half > 0 && -x >= half) x += half;
+      track.style.transform = `translate3d(${x}px,0,0)`;
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }

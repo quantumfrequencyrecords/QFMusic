@@ -1,7 +1,7 @@
 import {
   loadData, saveDraft, slugify, esc, asset, formatDate,
   safeExternalUrl, recordImage, pageHero, emptyState, showToast
-} from './core.js?v=20261222j';
+} from './core.js?v=20261222k';
 
 const app = document.getElementById('app');
 const allowedViews = ['profile','news','music','videos','members','gallery','merch'];
@@ -318,7 +318,7 @@ function renderArtistDirectory(state) {
         <div class="qf-artist-groups" id="qfArtistGroups">
           ${groups.map(([genre, roster])=>`
             <section class="qf-artist-genre-group" data-qf-genre-group>
-              <div class="qf-genre-heading"><span class="kicker">GENRE</span><h3>${esc(genre)}</h3></div>
+              <div class="qf-genre-heading"><span class="kicker">GENRE</span><h3>${esc(genre)}</h3><p class="qf-genre-top">${esc([...new Set(roster.flatMap(a=>artistGenres(a)))].slice(0,3).join(' · '))}</p></div>
               <div class="qf-artist-banner-list">${roster.map(artistRosterCard).join('')}</div>
             </section>`).join('')}
         </div>

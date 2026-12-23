@@ -591,3 +591,7 @@ body.qfr-playing .qfr-eq i:nth-child(4){animation-delay:.07s} body.qfr-playing .
   .reveal.revealed{opacity:1;transform:none}
 }
 .hero-family strong { color:#e6c8ff; }
+
+.hero-stats{justify-content:center;text-align:center}
+.hero-family{flex-basis:100%;text-align:center}
+.gallery-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}

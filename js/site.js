@@ -1,6 +1,6 @@
-import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261222j';
-import {initPlayer, playSong, playVideo} from './player.js?v=20261222j';
-import {initAnimations, refreshAnimations} from './animations.js?v=20261222j';
+import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261222k';
+import {initPlayer, playSong, playVideo} from './player.js?v=20261222k';
+import {initAnimations, refreshAnimations, startTicker} from './animations.js?v=20261222k';
 
 let state;
 let trendPeriod = 'weekly';
@@ -453,11 +453,12 @@ function renderGallery() {
     {id:'label',name:'Quantum Frequency Records',items:items.filter(i=>!i.artistId||i.artistId==='label')}].filter(g=>g.items.length);
   const tree=groups.map(group=>{
     const cats=[...new Set(group.items.map(i=>i.category||'Photos'))];
-    return `<section class="gallery-tree-group"><h2>${esc(group.name)}</h2>${cats.map(cat=>`
+    return `<section class="gallery-tree-group" data-gallery-group="${esc(group.id)}"><h2>${esc(group.name)}</h2>${cats.map(cat=>`
       <div class="gallery-tree-cat"><h3>${esc(cat)}</h3>
       <div class="card-grid">${group.items.filter(i=>(i.category||'Photos')===cat).map(item=>`<article class="content-card"><div class="card-art">${imageTag(recordImage(item),item.title||'Gallery image')}</div><div class="card-body"><h3 class="card-title">${esc(item.title||'Untitled image')}</h3><p class="card-subtitle">${esc(group.name)} · ${esc(cat)}</p></div></article>`).join('')}</div></div>`).join('')}</section>`;
   }).join('');
-  return `${pageHero(copy.kicker||'VISUAL ARCHIVE',copy.title,copy.subtitle)}<section class="section"><div class="wrap">${tree||emptyState(state.site.emptyStates?.gallery||'',true)}</div></section>`;
+  const filterBtns=groups.length?`<div class="gallery-filter" role="tablist" aria-label="Filter gallery"><button type="button" class="music-tab active" data-gallery-filter="">All</button>${groups.map(g=>`<button type="button" class="music-tab" data-gallery-filter="${esc(g.id)}">${esc(g.name)}</button>`).join('')}</div>`:'';
+  return `${pageHero(copy.kicker||'VISUAL ARCHIVE',copy.title,copy.subtitle)}<section class="section"><div class="wrap">${filterBtns}${tree||emptyState(state.site.emptyStates?.gallery||'',true)}</div></section>`;
 }
 
 function renderContact() {
@@ -545,6 +546,7 @@ function renderRoute() {
   document.title = `${page==='home'?'Home':page.charAt(0).toUpperCase()+page.slice(1)} — ${state.site.brand?.name||'Quantum Frequency Records'}`;
   attachPageFilters();
   refreshAnimations();
+  startTicker();
   app.focus({preventScroll:true});
 }
 
@@ -602,6 +604,11 @@ function attachPageFilters() {
     const title=document.getElementById('songListTitle');
     if (title) title.textContent=musicArtistId?`${tab.textContent} Songs`:'All Songs';
     filterMusic();
+  }));
+  document.querySelectorAll('[data-gallery-filter]').forEach(btn=>btn.addEventListener('click',()=>{
+    const id=btn.dataset.galleryFilter||'';
+    document.querySelectorAll('[data-gallery-filter]').forEach(b=>b.classList.toggle('active',b===btn));
+    document.querySelectorAll('[data-gallery-group]').forEach(g=>{g.hidden=!!id&&g.dataset.galleryGroup!==id;});
   }));
   const newsSearch=document.getElementById('newsSearch'); const newsCategory=document.getElementById('newsCategory');
   const filterNews=()=>{
