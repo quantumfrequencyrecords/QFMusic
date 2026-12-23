@@ -1,14 +1,14 @@
 import {
   loadData, saveDraft, slugify, esc, asset, formatDate,
   safeExternalUrl, recordImage, pageHero, emptyState, showToast
-} from './core.js?v=20261223c';
+} from './core.js?v=20261223d';
 
 const app = document.getElementById('app');
 const allowedViews = ['profile','news','music','videos','members','gallery','merch'];
 const socialLabels = {
   instagram:'Instagram', facebook:'Facebook', youtube:'YouTube',
   tiktok:'TikTok', spotify:'Spotify', appleMusic:'Apple Music',
-  x:'X', website:'Website', email:'Email', youtubePlaylist:'YouTube · All Videos/Music'
+  x:'X', website:'Website', email:'Email', youtubePlaylist:'YouTube · All Videos/Music', bandcamp:'Bandcamp'
 };
 
 let qfState = null;

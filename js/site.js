@@ -1,6 +1,6 @@
-import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261223c';
-import {initPlayer, playSong, playVideo} from './player.js?v=20261223c';
-import {initAnimations, refreshAnimations, startTicker} from './animations.js?v=20261223c';
+import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261223d';
+import {initPlayer, playSong, playVideo} from './player.js?v=20261223d';
+import {initAnimations, refreshAnimations, startTicker} from './animations.js?v=20261223d';
 
 let state;
 let trendPeriod = 'weekly';
@@ -16,7 +16,7 @@ const routeFor = (type,id) => {
   return `#/${routeMap[type] || type}/${encodeURIComponent(id)}`;
 };
 const routeForRecord = (type,record) => routeFor(type,record.id);
-const socialNames = {instagram:'IG',facebook:'FB',youtube:'YT',tiktok:'TT',spotify:'SP',appleMusic:'AM',x:'X',email:'@',youtubePlaylist:'YT'};
+const socialNames = {instagram:'IG',facebook:'FB',youtube:'YT',tiktok:'TT',spotify:'SP',appleMusic:'AM',x:'X',email:'@',youtubePlaylist:'YT',bandcamp:'BC'};
 
 function renderHeader(route) {
   const nav = state.site.navigation || [];
