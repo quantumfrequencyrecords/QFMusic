@@ -33,6 +33,7 @@ export function refreshAnimations() {
   if (app) { app.classList.remove('page-enter'); void app.offsetWidth; app.classList.add('page-enter'); }
   // Scroll reveals
   observer?.disconnect();
+  if (!('IntersectionObserver' in window)) { document.querySelectorAll('#app .section,#app .content-card').forEach(el=>el.classList.add('revealed')); startHeroWave(); animateCounters(); enableDragRails(); return; }
   observer = new IntersectionObserver(entries => {
     entries.forEach((entry, i) => {
       if (entry.isIntersecting) {
