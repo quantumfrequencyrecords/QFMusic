@@ -1,6 +1,6 @@
-import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261223d';
-import {initPlayer, playSong, playVideo} from './player.js?v=20261223d';
-import {initAnimations, refreshAnimations, startTicker} from './animations.js?v=20261223d';
+import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261223e';
+import {initPlayer, playSong, playVideo} from './player.js?v=20261223e';
+import {initAnimations, refreshAnimations, startTicker} from './animations.js?v=20261223e';
 
 let state;
 let trendPeriod = 'weekly';
@@ -454,7 +454,7 @@ function openSongModal(id){
       <p class="song-modal-field"><span>Artist:</span> ${esc(artist?.name||'Quantum Frequency Records')}</p>
       <p class="song-modal-field"><span>Album:</span> ${esc(album?album.title.replace(' (Coming Soon)',''):'Single')}</p>
       <p class="song-modal-field"><span>Duration:</span> ${dur}</p>
-      <div class="hero-actions"><button class="btn primary" type="button" data-action="play-song" data-id="${esc(song.id)}">▶ Play</button></div>
+      <div class="hero-actions"><button class="btn primary" type="button" data-action="play-song" data-id="${esc(song.id)}">▶ Play</button>${song.links?.bandcamp?`<a class="btn" href="${esc(song.links.bandcamp)}" target="_blank" rel="noopener noreferrer">Buy on Bandcamp ↗</a>`:''}</div>
       <h3 class="song-modal-lyrics-title">Full Lyrics:</h3>
       <p class="song-modal-lyrics">${esc(song.lyrics||'Lyrics coming soon.')}</p>
     </div></div>`;
