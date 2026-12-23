@@ -1,5 +1,6 @@
-import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261222g';
-import {initPlayer, playSong, playVideo} from './player.js?v=20261222g';
+import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261222h';
+import {initPlayer, playSong, playVideo} from './player.js?v=20261222h';
+import {initAnimations, refreshAnimations} from './animations.js?v=20261222h';
 
 let state;
 let trendPeriod = 'weekly';
@@ -236,6 +237,11 @@ function renderHome() {
           <a class="btn primary" href="#/artists">Explore Artists ↗</a>
           ${videos[0] ? `<button class="btn" type="button" data-action="play-video" data-id="${esc(videos[0].id)}">▶ Watch Showreel</button>` : '<a class="btn" href="#/videos">▶ Watch Showreel</a>'}
           ${featuredSong ? `<button class="btn" type="button" data-action="play-song" data-id="${esc(featuredSong.id)}">▶ Play Latest Single</button>` : ''}
+        </div>
+        <div class="hero-stats">
+          <span><strong data-count-to="${artists.length}">0</strong> Signed Artists</span>
+          <span><strong data-count-to="${songs.length}">0</strong> Songs</span>
+          <span><strong data-count-to="${videos.length}">0</strong> Videos</span>
         </div>
       </div>
     </section>`;
@@ -537,6 +543,7 @@ function renderRoute() {
   renderFooter();
   document.title = `${page==='home'?'Home':page.charAt(0).toUpperCase()+page.slice(1)} — ${state.site.brand?.name||'Quantum Frequency Records'}`;
   attachPageFilters();
+  refreshAnimations();
   app.focus({preventScroll:true});
 }
 
@@ -649,5 +656,6 @@ window.addEventListener('popstate',renderRoute);
 
 state=await loadData();
 initPlayer(document.getElementById('playerRoot'));
+initAnimations();
 if(!location.hash) location.hash='/home';
 renderRoute();

@@ -41,6 +41,7 @@ export function initPlayer(el) {
   <aside id="qfrPlayer" class="qfr-player pinned" aria-label="Music player">
     <div class="qfr-player-video" id="qfrPlayerVideo" hidden><div id="qfrYtMount"></div></div>
     <img class="qfr-player-cover" id="qfrPlayerCover" src="assets/qfr-mark.svg" alt="">
+    <div class="qfr-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="qfr-player-meta">
       <span class="tiny">NOW PLAYING</span>
       <strong id="qfrPlayerTitle">Pick a song to play</strong>
@@ -105,7 +106,7 @@ function tick() {
   $('#qfrTimeCur').textContent = fmt(c);
   $('#qfrTimeDur').textContent = fmt(d);
 }
-function setPlayIcon(playing) { const b = $('#qfrPlayBtn'); if (b) b.textContent = playing ? '❚❚' : '▶'; }
+function setPlayIcon(playing) { const b = $('#qfrPlayBtn'); if (b) b.textContent = playing ? '❚❚' : '▶'; document.body.classList.toggle('qfr-playing', !!playing); }
 function isPlaying() {
   if (mode === 'youtube' && ytPlayer?.getPlayerState) return ytPlayer.getPlayerState() === 1;
   if (mode === 'audio') return !audioEl.paused;
