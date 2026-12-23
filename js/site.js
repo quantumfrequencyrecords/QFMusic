@@ -1,6 +1,6 @@
-import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261222k';
-import {initPlayer, playSong, playVideo} from './player.js?v=20261222k';
-import {initAnimations, refreshAnimations, startTicker} from './animations.js?v=20261222k';
+import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261223a';
+import {initPlayer, playSong, playVideo} from './player.js?v=20261223a';
+import {initAnimations, refreshAnimations, startTicker} from './animations.js?v=20261223a';
 
 let state;
 let trendPeriod = 'weekly';
@@ -401,6 +401,41 @@ function videoCard(video) {
   return `<article class="content-card"><div class="card-art">${imageTag(art,video.title)}</div><div class="card-body"><p class="card-kicker">${esc(video.category||'VIDEO')} · ${esc(formatDate(video.releaseDate))}</p><h3 class="card-title">${esc(video.title)}</h3><p class="card-subtitle">${esc(artist?.name||'QFR')}</p><p class="card-excerpt">${esc(video.description||'')}</p><button class="card-action" type="button" data-action="play-video" data-id="${esc(video.id)}">Play video ▶</button></div></article>`;
 }
 
+function renderSongDetail(id) {
+  const song=getRecord(state,'songs',id);
+  if(!song) return `${pageHero('QFR MUSIC','Song Not Found','This song may have moved.')}<section class="section"><div class="wrap">${emptyState('No song record is connected to this address.',true)}</div></section>`;
+  const artist=artistFor(song.artistId);
+  const art=recordImage(song)||recordImage(artist);
+  const dur=song.durationSec?`${Math.floor(song.durationSec/60)}:${String(song.durationSec%60).padStart(2,'0')}`:'';
+  const meta=[artist?.name,song.genre,song.releaseDate?formatDate(song.releaseDate):'',dur].filter(Boolean).join(' · ');
+  return `${pageHero('SINGLE',song.title,meta)}
+    <section class="section"><div class="wrap detail-layout"><div>${art?`<img class="detail-art" src="${esc(asset(art))}" alt="${esc(song.title)}">`:'<div class="detail-art"></div>'}</div>
+    <div><span class="kicker">${esc(meta)}</span><h2 class="page-title" style="font-size:3rem">${esc(song.title)}</h2>
+    <p class="detail-copy">${esc(song.description||'')}</p>
+    <div class="hero-actions"><button class="btn primary" type="button" data-action="play-song" data-id="${esc(song.id)}">▶ Play</button>
+    ${artist?`<a class="btn" href="${routeFor('artists',artist.id)}">More From ${esc(artist.name)} ↗</a>`:''}</div>
+    ${releaseLinks(song)?`<div class="release-links">${releaseLinks(song)}</div>`:''}
+    </div></div></section>
+    ${song.lyrics?`<section class="section"><div class="wrap" style="max-width:850px"><div class="section-heading"><div><span class="kicker">LYRICS</span><h2>${esc(song.title)}</h2></div></div><p class="detail-copy" style="white-space:pre-line">${esc(song.lyrics)}</p></div></section>`:''}`;
+}
+function renderAlbumDetail(id) {
+  const album=getRecord(state,'albums',id);
+  if(!album) return `${pageHero('QFR MUSIC','Album Not Found','This album may have moved.')}<section class="section"><div class="wrap">${emptyState('No album record is connected to this address.',true)}</div></section>`;
+  const artist=artistFor(album.artistId);
+  const art=recordImage(album)||recordImage(artist);
+  const tracks=(album.trackIds||[]).map(tid=>getRecord(state,'songs',tid)).filter(Boolean);
+  const meta=[artist?.name,album.genre,album.releaseDate?formatDate(album.releaseDate):'Coming Soon'].filter(Boolean).join(' · ');
+  return `${pageHero((album.releaseType||'ALBUM').toUpperCase(),album.title,meta)}
+    <section class="section"><div class="wrap detail-layout"><div>${art?`<img class="detail-art" src="${esc(asset(art))}" alt="${esc(album.title)}">`:'<div class="detail-art"></div>'}</div>
+    <div><span class="kicker">${esc(meta)}</span><h2 class="page-title" style="font-size:3rem">${esc(album.title)}</h2>
+    <p class="detail-copy">${esc(album.description||'')}</p>
+    ${artist?`<div class="hero-actions"><a class="btn" href="${routeFor('artists',artist.id)}">More From ${esc(artist.name)} ↗</a></div>`:''}
+    ${releaseLinks(album)?`<div class="release-links">${releaseLinks(album)}</div>`:''}
+    </div></div></section>
+    <section class="section"><div class="wrap"><div class="section-heading"><div><span class="kicker">TRACKLIST</span><h2>Tracks</h2></div></div>
+    ${tracks.length?`<div class="admin-record-list">${tracks.map(song=>songRow(song)).join('')}</div>`:emptyState('Tracklist coming soon.',true)}
+    </div></section>`;
+}
 function renderMusic() {
   const copy=pageCopy('music','Music','');
   const albums=state.records.albums||[];
