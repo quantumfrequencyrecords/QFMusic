@@ -608,3 +608,6 @@ body.modal-open{overflow:hidden}
 .song-modal-field span{color:#2ee6d6;font-weight:700;letter-spacing:.04em}
 .song-modal-lyrics-title{color:#2ee6d6;margin:1.4rem 0 .6rem;letter-spacing:.04em}
 .song-modal-lyrics{white-space:pre-line;line-height:1.65;color:#eef6f8}
+
+.footer-banner-logo{width:220px;height:auto;border-radius:8px}
+.header-logo{border-radius:8px}

@@ -1,6 +1,6 @@
-import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261223b';
-import {initPlayer, playSong, playVideo} from './player.js?v=20261223b';
-import {initAnimations, refreshAnimations, startTicker} from './animations.js?v=20261223b';
+import {loadData, esc, asset, safeExternalUrl, getRecord, resolveRef, formatDate, pageHero, emptyState, recordImage, showToast} from './core.js?v=20261223c';
+import {initPlayer, playSong, playVideo} from './player.js?v=20261223c';
+import {initAnimations, refreshAnimations, startTicker} from './animations.js?v=20261223c';
 
 let state;
 let trendPeriod = 'weekly';
@@ -74,7 +74,7 @@ function renderFooter() {
     <footer class="site-footer">
       <div class="footer-main">
         <div>
-          <div class="footer-brand"><img src="assets/qfr-mark.svg" alt=""><div><strong>${esc(state.footer.labelName || 'Quantum Frequency Records')}</strong><span>${esc(state.footer.tagline || '')}</span></div></div>
+          <div class="footer-brand"><img class="footer-banner-logo" src="assets/qfr-banner.svg" alt=""><div><strong>${esc(state.footer.labelName || 'Quantum Frequency Records')}</strong><span>${esc(state.footer.tagline || '')}</span></div></div>
           <p class="footer-copy">${esc(state.footer.description || '')}</p>
           ${email ? `<p class="footer-copy"><a href="${esc(email)}">${esc(state.footer.email)}</a></p>` : ''}
         </div>
